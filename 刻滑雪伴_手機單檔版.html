@@ -1,0 +1,4624 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#09101d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="刻滑雪伴" />
+  <title>刻滑雪伴｜長野站東口出發・大眾交通與日式刻滑特仕版</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230f172a'/%3E%3Cpath d='M72 370 L205 152 L292 282 L352 204 L444 370 Z' fill='%23e0f2fe'/%3E%3Cpath d='M108 416 Q256 320 412 418' fill='none' stroke='%2338bdf8' stroke-width='24' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <style>
+/* ==========================================================================
+   刻滑雪伴 — 手機優先全中文抗炫光介面樣式表
+   支援「深色雪山抗炫光」與「雪地強光高對比」雙主題切換
+   ========================================================================== */
+
+:root,
+[data-theme="dark"] {
+  --bg-main: #09101d;
+  --bg-elevated: #121d31;
+  --bg-card: #16233b;
+  --bg-card-hover: #1c2d4b;
+  --bg-subtle: #0d1729;
+  --border-color: rgba(148, 163, 184, 0.18);
+  --border-strong: rgba(56, 189, 248, 0.45);
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --accent-primary: #38bdf8;
+  --accent-primary-bg: rgba(56, 189, 248, 0.15);
+  --accent-carve: #f59e0b;
+  --accent-carve-bg: rgba(245, 158, 11, 0.16);
+  --accent-powder: #60a5fa;
+  --accent-powder-bg: rgba(96, 165, 250, 0.18);
+  --status-ok: #10b981;
+  --status-ok-bg: rgba(16, 185, 129, 0.16);
+  --status-warn: #f59e0b;
+  --status-warn-bg: rgba(245, 158, 11, 0.18);
+  --status-danger: #ef4444;
+  --status-danger-bg: rgba(239, 68, 68, 0.18);
+  --btn-text-on-accent: #061220;
+  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.32);
+  --nav-bg: rgba(12, 20, 36, 0.96);
+}
+
+[data-theme="light"] {
+  --bg-main: #eef3f9;
+  --bg-elevated: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f8fafc;
+  --bg-subtle: #e2e8f0;
+  --border-color: #cbd5e1;
+  --border-strong: #0284c7;
+  --text-primary: #0f172a;
+  --text-secondary: #1e293b;
+  --text-muted: #475569;
+  --accent-primary: #0284c7;
+  --accent-primary-bg: #e0f2fe;
+  --accent-carve: #d97706;
+  --accent-carve-bg: #fef3c7;
+  --accent-powder: #2563eb;
+  --accent-powder-bg: #dbeafe;
+  --status-ok: #059669;
+  --status-ok-bg: #d1fae5;
+  --status-warn: #b45309;
+  --status-warn-bg: #fef3c7;
+  --status-danger: #dc2626;
+  --status-danger-bg: #fee2e2;
+  --btn-text-on-accent: #ffffff;
+  --shadow-card: 0 4px 14px rgba(15, 23, 42, 0.08);
+  --nav-bg: rgba(255, 255, 255, 0.97);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  line-height: 1.55;
+  font-size: 16px;
+}
+
+body {
+  padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+}
+
+.app-shell {
+  max-width: 680px;
+  margin: 0 auto;
+  min-height: 100vh;
+}
+
+/* ==================== 頂部標題列 ==================== */
+.top-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--nav-bg);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-color);
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.brand-title {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.brand-sub {
+  margin: 0;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-pill-btn {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  padding: 7px 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.icon-pill-btn:active {
+  transform: scale(0.97);
+}
+
+/* ==================== 主內容區與分頁切換 ==================== */
+.main-content {
+  padding: 14px 14px 28px;
+}
+
+.tab-panel {
+  display: none;
+  animation: fadeIn 0.18s ease-out;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==================== 卡片與通用元件 ==================== */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-card);
+}
+
+.card-featured {
+  border: 1.5px solid var(--border-strong);
+}
+
+.section-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.section-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.muted-note {
+  font-size: 0.83rem;
+  color: var(--text-muted);
+  margin: 4px 0 0;
+}
+
+/* ==================== 基地選擇與雙模式切換器 ==================== */
+.hub-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.select-input,
+.text-input,
+.textarea-input {
+  width: 100%;
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 11px 13px;
+  font-size: 0.96rem;
+  font-family: inherit;
+}
+
+.select-input:focus,
+.text-input:focus,
+.textarea-input:focus {
+  outline: 2px solid var(--accent-primary);
+  border-color: transparent;
+}
+
+.hub-select-wrap {
+  flex: 1 1 210px;
+}
+
+.quick-tool-row {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+.secondary-btn {
+  flex: 1;
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.secondary-btn:active {
+  transform: scale(0.98);
+}
+
+.primary-btn {
+  background: var(--accent-primary);
+  color: var(--btn-text-on-accent);
+  border: none;
+  border-radius: 12px;
+  padding: 11px 16px;
+  font-size: 0.95rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.primary-btn:active {
+  transform: scale(0.98);
+}
+
+/* 刻滑優先 vs 追粉優先 雙模式切換 */
+.mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--bg-subtle);
+  padding: 5px;
+  border-radius: 14px;
+  border: 1px solid var(--border-color);
+  margin-bottom: 12px;
+  gap: 5px;
+}
+
+.mode-btn {
+  background: transparent;
+  color: var(--text-muted);
+  border: none;
+  border-radius: 10px;
+  padding: 11px 10px;
+  font-size: 0.93rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.mode-btn.active-carve {
+  background: var(--accent-carve);
+  color: #0b111e;
+}
+
+.mode-btn.active-powder {
+  background: var(--accent-powder);
+  color: #081120;
+}
+
+/* ==================== 全球搜尋折疊面板 ==================== */
+.search-drawer {
+  display: none;
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border-color);
+}
+
+.search-drawer.open {
+  display: block;
+}
+
+.search-form-row {
+  display: flex;
+  gap: 8px;
+}
+
+.search-results-list {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.search-result-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--bg-subtle);
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+}
+
+/* ==================== 雪場橫向 PK 決策卡片 ==================== */
+.resort-pk-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.rank-badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.rank-top {
+  background: var(--accent-carve-bg);
+  color: var(--accent-carve);
+  border: 1px solid var(--accent-carve);
+}
+
+.rank-normal {
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+}
+
+.resort-name-title {
+  margin: 0;
+  font-size: 1.14rem;
+  font-weight: 800;
+}
+
+.resort-meta-line {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.score-box {
+  text-align: right;
+  flex-shrink: 0;
+  background: var(--bg-subtle);
+  padding: 7px 11px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+}
+
+.score-num {
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: var(--accent-primary);
+  line-height: 1.1;
+}
+
+.score-stars {
+  font-size: 0.75rem;
+  color: var(--accent-carve);
+  letter-spacing: 1px;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.metric-cell {
+  background: var(--bg-subtle);
+  border-radius: 11px;
+  padding: 9px 11px;
+  border: 1px solid var(--border-color);
+}
+
+.metric-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  display: block;
+}
+
+.metric-val {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-top: 2px;
+  display: block;
+}
+
+/* 風險與雪質標籤 */
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 9px;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.pill-ok {
+  background: var(--status-ok-bg);
+  color: var(--status-ok);
+}
+
+.pill-warn {
+  background: var(--status-warn-bg);
+  color: var(--status-warn);
+}
+
+.pill-danger {
+  background: var(--status-danger-bg);
+  color: var(--status-danger);
+}
+
+.pill-info {
+  background: var(--accent-primary-bg);
+  color: var(--accent-primary);
+}
+
+.verdict-banner {
+  background: var(--bg-subtle);
+  border-left: 3.5px solid var(--accent-primary);
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 0.87rem;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+
+.card-action-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+/* ==================== 雪場深度攻略與交通分頁 ==================== */
+.trail-list {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+
+.trail-list li {
+  margin-bottom: 7px;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+.transit-kv {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 10px 0 14px;
+}
+
+.transit-item {
+  background: var(--bg-subtle);
+  padding: 10px 12px;
+  border-radius: 11px;
+  border: 1px solid var(--border-color);
+}
+
+.transit-item strong {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--accent-primary);
+  margin-bottom: 2px;
+}
+
+.forecast-3day-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.forecast-day-box {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 10px 8px;
+  text-align: center;
+}
+
+/* ==================== 刻滑練功技能樹與急救包 ==================== */
+.subtab-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.subtab-btn {
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 11px 10px;
+  font-size: 0.92rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.subtab-btn.active {
+  background: var(--accent-primary-bg);
+  color: var(--accent-primary);
+  border-color: var(--accent-primary);
+}
+
+.progress-bar-track {
+  width: 100%;
+  height: 11px;
+  background: var(--bg-subtle);
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 8px 0;
+  border: 1px solid var(--border-color);
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-primary), var(--status-ok));
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.skill-item-card {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 13px;
+  margin-top: 10px;
+}
+
+.skill-top-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.skill-title {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 800;
+}
+
+.skill-status-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.st-none {
+  background: var(--bg-card);
+  color: var(--text-muted);
+  border: 1px solid var(--border-color);
+}
+
+.st-practicing {
+  background: var(--accent-carve-bg);
+  color: var(--accent-carve);
+  border: 1px solid var(--accent-carve);
+}
+
+.st-mastered {
+  background: var(--status-ok-bg);
+  color: var(--status-ok);
+  border: 1px solid var(--status-ok);
+}
+
+.skill-detail-block {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  margin: 6px 0;
+}
+
+.skill-detail-block strong {
+  color: var(--accent-primary);
+}
+
+.skill-pitfall {
+  font-size: 0.84rem;
+  color: var(--status-warn);
+  margin-top: 6px;
+}
+
+.trouble-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.trouble-summary {
+  padding: 14px 15px;
+  font-weight: 800;
+  font-size: 0.96rem;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.trouble-summary::-webkit-details-marker {
+  display: none;
+}
+
+.trouble-body {
+  padding: 0 15px 15px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border-color);
+}
+
+/* ==================== 纜車單手超大打卡與日誌區 ==================== */
+.lift-checkin-hero {
+  background: var(--bg-subtle);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 16px;
+  padding: 16px;
+  text-align: center;
+  margin: 12px 0;
+}
+
+.runs-big-display {
+  font-size: 2.3rem;
+  font-weight: 900;
+  color: var(--accent-primary);
+  line-height: 1.1;
+}
+
+.runs-sub-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.giant-plus-btn {
+  width: 100%;
+  min-height: 66px;
+  margin-top: 12px;
+  background: linear-gradient(135deg, var(--accent-primary), #0284c7);
+  color: #ffffff;
+  border: none;
+  border-radius: 16px;
+  font-size: 1.18rem;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(2, 132, 199, 0.35);
+}
+
+.giant-plus-btn:active {
+  transform: scale(0.97);
+}
+
+.runs-adjust-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 6px;
+}
+
+.choice-chip {
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  padding: 7px 13px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.choice-chip.selected {
+  background: var(--accent-primary-bg);
+  color: var(--accent-primary);
+  border-color: var(--accent-primary);
+}
+
+.focus-cue-box {
+  background: var(--bg-subtle);
+  border-left: 3.5px solid var(--accent-carve);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-top: 8px;
+  font-size: 0.87rem;
+}
+
+.stats-4grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.stat-tile {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 12px;
+  text-align: center;
+}
+
+.stat-big {
+  font-size: 1.45rem;
+  font-weight: 900;
+  color: var(--accent-primary);
+}
+
+.setup-item {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: 13px;
+  padding: 12px;
+  margin-bottom: 9px;
+}
+
+.setup-item.active-setup {
+  border-color: var(--accent-primary);
+  background: var(--accent-primary-bg);
+}
+
+.log-entry-card {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: 13px;
+  padding: 12px;
+  margin-bottom: 9px;
+}
+
+/* ==================== 底部大按鈕手機導覽列（五大分頁） ==================== */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: var(--nav-bg);
+  backdrop-filter: blur(14px);
+  border-top: 1px solid var(--border-color);
+  padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+}
+
+.bottom-nav-inner {
+  max-width: 680px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 3px;
+}
+
+.nav-tab-btn {
+  background: transparent;
+  color: var(--text-muted);
+  border: none;
+  border-radius: 12px;
+  padding: 7px 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.nav-tab-icon {
+  font-size: 1.22rem;
+  line-height: 1;
+}
+
+.nav-tab-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* ==================== 纜車慢動作影片與傾角量角器 ==================== */
+.video-stage-wrap {
+  position: relative;
+  width: 100%;
+  min-height: 250px;
+  max-height: 62vh;
+  background: #050a13;
+  border: 1.5px solid var(--border-color);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 10px 0;
+}
+
+.carve-video-el {
+  width: 100%;
+  max-height: 62vh;
+  display: none;
+  object-fit: contain;
+}
+
+.video-angle-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.video-empty-hint {
+  padding: 36px 18px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  pointer-events: none;
+}
+
+.range-slider {
+  width: 100%;
+  accent-color: var(--accent-primary);
+  height: 28px;
+  cursor: pointer;
+}
+
+.live-cam-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.ext-link-btn {
+  background: var(--bg-subtle);
+  color: var(--accent-primary);
+  border: 1px solid var(--border-strong);
+  border-radius: 11px;
+  padding: 9px 10px;
+  font-size: 0.83rem;
+  font-weight: 800;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  text-align: center;
+}
+
+.schedule-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.time-badge {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 4px 9px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.time-badge.next-up {
+  background: var(--accent-carve-bg);
+  border-color: var(--accent-carve);
+  color: var(--accent-carve);
+}
+
+.nav-tab-btn.active {
+  color: var(--accent-primary);
+  background: var(--accent-primary-bg);
+}
+
+/* Toast 提示訊息 */
+.toast-msg {
+  position: fixed;
+  bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: #0284c7;
+  color: #ffffff;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.22s ease;
+  z-index: 100;
+  white-space: nowrap;
+}
+
+.toast-msg.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 頂部固定導覽列（內嵌向量圖示，單檔傳手機絕不破圖） -->
+    <header class="top-header">
+      <div class="brand-group">
+        <svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true">
+          <defs>
+            <linearGradient id="logoBg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0f172a"/>
+              <stop offset="100%" stop-color="#0284c7"/>
+            </linearGradient>
+          </defs>
+          <rect width="512" height="512" rx="112" fill="url(#logoBg)"/>
+          <path d="M72 370 L205 152 L292 282 L352 204 L444 370 Z" fill="#e0f2fe" opacity="0.95"/>
+          <path d="M205 152 L252 224 L212 242 L185 216 Z" fill="#38bdf8"/>
+          <path d="M108 416 Q256 320 412 418" fill="none" stroke="#38bdf8" stroke-width="24" stroke-linecap="round"/>
+          <path d="M148 446 Q276 368 424 446" fill="none" stroke="#fbbf24" stroke-width="16" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <h1 class="brand-title">刻滑雪伴・長野東口版</h1>
+          <p class="brand-sub" id="headerHubSubtitle">住宿基地：長野站東口｜18 座大眾交通雪場</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="icon-pill-btn" id="btnToggleTheme" aria-label="切換深淺色主題">
+          <span id="themeIcon">☀️</span>
+          <span id="themeLabel">強光版</span>
+        </button>
+      </div>
+    </header>
+
+    <noscript>
+      <div style="margin:12px 14px 0; padding:12px 14px; border-radius:12px; background:#fef3c7; color:#92400e; font-size:0.88rem; font-weight:700;">
+        💡 手機開啟小提醒：若你是從通訊軟體或蘋果「檔案」直接點開預覽，系統預覽器會暫停網頁按鈕互動；請點選右上角「分享 → 用瀏覽器（Chrome／Safari）開啟」，或放到免費靜態網址後加入主畫面即可完整操作！
+      </div>
+    </noscript>
+
+    <!-- 主內容區 -->
+    <main class="main-content">
+
+      <!-- ==================== 分頁一：今日選場（長野東口 18 座大眾交通橫向 PK） ==================== -->
+      <section id="tab-radar" class="tab-panel active" aria-label="今日選場">
+        <div class="card">
+          <div class="section-title-row">
+            <h2 class="section-title">🧭 長野站東口・早晨選場看板</h2>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="icon-pill-btn" id="btnLocateGps">📍 定位距離</button>
+              <button type="button" class="icon-pill-btn" id="btnRefreshWeather">🔄 更新雪況</button>
+            </div>
+          </div>
+
+          <span class="metric-label">依「從東口出發的大眾交通方式」快速篩選：</span>
+          <div class="chip-group" id="transitFilterChips" style="margin-top:6px;"></div>
+
+          <div id="gpsStatusBanner" class="verdict-banner" style="display:none; margin-top:10px; margin-bottom:0;"></div>
+        </div>
+
+        <!-- 刻滑優先 vs 追粉優先 一鍵切換 -->
+        <div class="mode-switch" role="tablist" aria-label="選場排序模式">
+          <button type="button" id="btnModeCarving" class="mode-btn active-carve">
+            🔪 刻滑優先排序
+          </button>
+          <button type="button" id="btnModePowder" class="mode-btn">
+            ❄️ 追粉優先排序
+          </button>
+        </div>
+
+        <p class="muted-note" id="radarSortHint" style="margin: 0 4px 12px;">
+          依「微風穩定、能見度佳、零下緊實雪質與寬幅壓雪道」由高至低推薦：
+        </p>
+
+        <div id="radarResortList"></div>
+      </section>
+
+      <!-- ==================== 分頁二：雪場交通、即時鏡頭與早班車攻略 ==================== -->
+      <section id="tab-guide" class="tab-panel" aria-label="雪場交通">
+        <div class="card">
+          <label for="selectGuideResort" class="metric-label" style="margin-bottom:5px;">切換查看雪場深度攻略與早班車時刻</label>
+          <select id="selectGuideResort" class="select-input"></select>
+        </div>
+
+        <div id="guideDetailContainer"></div>
+      </section>
+
+      <!-- ==================== 分頁三：日式刻滑白話技能樹 ＆ 卡關急救包 ==================== -->
+      <section id="tab-skills" class="tab-panel" aria-label="刻滑練功">
+        <div class="subtab-bar">
+          <button type="button" class="subtab-btn active" id="btnSubtabTree">🏂 四階段刻滑課題</button>
+          <button type="button" class="subtab-btn" id="btnSubtabTrouble">🚑 雪場卡關急救包</button>
+        </div>
+
+        <div id="subpanelTree">
+          <div class="card">
+            <div class="section-title-row">
+              <h2 class="section-title">單板日式刻滑掌握進度</h2>
+              <span id="skillMasteryText" class="status-pill pill-info">已掌握 0 / 16</span>
+            </div>
+            <div class="progress-bar-track">
+              <div id="skillMasteryBar" class="progress-bar-fill" style="width: 0%;"></div>
+            </div>
+            <p class="muted-note">
+              點擊各課題右上角可切換「未開始 → 練習中 → 已掌握」；也可直接點「列入今日專注課題」帶入打卡頁。
+            </p>
+          </div>
+
+          <div id="skillsStageContainer"></div>
+        </div>
+
+        <div id="subpanelTrouble" style="display:none;">
+          <div class="card">
+            <h2 class="section-title">🚑 纜車上 30 秒症狀急救包</h2>
+            <p class="muted-note">
+              滑到一半覺得哪裡怪怪的？點開下方你遇到的狀況，下一趟直接照著白話處方微調！
+            </p>
+          </div>
+          <div id="troubleshootingContainer"></div>
+        </div>
+      </section>
+
+      <!-- ==================== 分頁四：纜車慢動作影片 ＆ 雪坡／立刃傾角檢視器 ==================== -->
+      <section id="tab-video" class="tab-panel" aria-label="影片檢視">
+        <div class="card card-featured">
+          <div class="section-title-row">
+            <h2 class="section-title">📹 纜車慢動作與傾角檢視器</h2>
+            <button type="button" class="icon-pill-btn" id="btnToggleOverlay">📐 隱藏輔助線</button>
+          </div>
+          <p class="muted-note" style="margin-bottom:10px;">
+            純手機本地運作、免網路上傳！載入剛拍的滑行影片，定格後用手指把「黃色圓點」拖到雪板鋼邊上，對齊雪坡與身體傾角。
+          </p>
+
+          <label for="inputVideoFile" class="primary-btn" style="width:100%; cursor:pointer;">
+            📂 從手機相簿載入滑行影片
+          </label>
+          <input type="file" id="inputVideoFile" accept="video/*" style="display:none;" />
+
+          <!-- 影片與互動量角器畫布疊加舞台 -->
+          <div class="video-stage-wrap" id="videoStageWrap">
+            <div class="video-empty-hint" id="videoEmptyPlaceholder">
+              尚未載入影片<br/>點擊上方按鈕選擇手機相簿裡的跟拍或腳架影片<br/>（上方青色虛線可檢查雙肩是否與雪坡平行）
+            </div>
+            <video id="carveVideoPlayer" class="carve-video-el" playsinline webkit-playsinline muted preload="metadata"></video>
+            <canvas id="videoAngleCanvas" class="video-angle-canvas"></canvas>
+          </div>
+
+          <!-- 時間軸與逐格微調控制 -->
+          <div>
+            <div class="section-title-row" style="margin-bottom:2px;">
+              <span class="metric-label">時間軸定格拉桿</span>
+              <span class="metric-label" id="videoTimeLabel">0.00 秒 ／ 0.00 秒</span>
+            </div>
+            <input type="range" id="videoSeekSlider" class="range-slider" min="0" max="10" step="0.02" value="0" />
+          </div>
+
+          <div class="runs-adjust-row" style="margin-top:4px;">
+            <button type="button" class="secondary-btn" id="btnFramePrev">⏪ 退 0.08 秒</button>
+            <button type="button" class="primary-btn" id="btnVideoPlayPause" style="flex:1.3;">⏯️ 播放／暫停</button>
+            <button type="button" class="secondary-btn" id="btnFrameNext">⏩ 進 0.08 秒</button>
+          </div>
+
+          <!-- 慢動作倍率切換 -->
+          <div style="margin-top:10px;">
+            <span class="metric-label">慢動作播放倍率</span>
+            <div class="chip-group">
+              <button type="button" class="choice-chip btn-video-speed" data-rate="0.25">0.25 倍極慢</button>
+              <button type="button" class="choice-chip btn-video-speed" data-rate="0.5">0.5 倍慢速</button>
+              <button type="button" class="choice-chip btn-video-speed" data-rate="0.75">0.75 倍</button>
+              <button type="button" class="choice-chip btn-video-speed selected" data-rate="1">1.0 倍原速</button>
+            </div>
+          </div>
+
+          <!-- 雪坡水平線與身體立刃軸心角調整滑桿 -->
+          <div style="margin-top:14px; padding-top:12px; border-top:1px dashed var(--border-color);">
+            <div class="section-title-row" style="margin-bottom:2px;">
+              <span class="metric-label" style="color:#38bdf8; font-weight:700;">青色虛線：對齊雪道坡面（兼查雙肩平行）</span>
+              <span class="metric-label" id="lblSlopeDeg">0°</span>
+            </div>
+            <input type="range" id="sliderSlopeDeg" class="range-slider" min="-35" max="35" step="1" value="0" />
+
+            <div class="section-title-row" style="margin-bottom:2px; margin-top:6px;">
+              <span class="metric-label" style="color:#fbbf24; font-weight:700;">橘金實線：對齊鋼邊至胸口身體傾倒軸心</span>
+              <span class="metric-label" id="lblBodyDeg">+38°</span>
+            </div>
+            <input type="range" id="sliderBodyDeg" class="range-slider" min="-82" max="82" step="1" value="38" />
+
+            <div class="verdict-banner" id="videoAngleReadout" style="margin-top:8px; margin-bottom:10px;"></div>
+
+            <button type="button" class="secondary-btn" id="btnCaptureFrame" style="width:100%; padding:11px;">
+              📸 擷取當前定格畫面（含傾角輔助線）下載存檔
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 分頁五：每日目標打卡、打蠟管家、固定器角度與賽季日誌 ==================== -->
+      <section id="tab-log" class="tab-panel" aria-label="打卡日誌">
+        <div class="card card-featured">
+          <div class="section-title-row">
+            <h2 class="section-title">🎯 今日刻滑目標與纜車打卡</h2>
+            <span id="todayDateBadge" class="status-pill pill-info"></span>
+          </div>
+
+          <div style="margin-bottom: 12px;">
+            <label for="selectTodayResort" class="metric-label" style="margin-bottom:4px;">今日滑行雪場</label>
+            <select id="selectTodayResort" class="select-input"></select>
+          </div>
+
+          <div style="margin-bottom: 12px;">
+            <div class="section-title-row" style="margin-bottom:6px;">
+              <span class="metric-label">今日專注課題（建議挑 1～2 項最不分散注意力）</span>
+              <button type="button" class="icon-pill-btn" id="btnToggleSkillPicker">＋ 挑選課題</button>
+            </div>
+            <div id="todayFocusList"></div>
+            <div id="inlineSkillPicker" class="search-drawer"></div>
+          </div>
+
+          <div class="lift-checkin-hero">
+            <div class="runs-big-display" id="runsCountDisplay">0 / 10 趟</div>
+            <div class="runs-sub-label" id="runsProgressHint">每搭一次纜車按一下，累積身體記憶！</div>
+            <div class="progress-bar-track" style="margin: 10px 0 4px;">
+              <div id="runsProgressBar" class="progress-bar-fill" style="width: 0%;"></div>
+            </div>
+
+            <button type="button" class="giant-plus-btn" id="btnPlusOneRun">
+              ＋ 完成 1 趟刻滑練習
+            </button>
+
+            <div class="runs-adjust-row">
+              <button type="button" class="secondary-btn" id="btnMinusOneRun">－1 趟修正</button>
+              <button type="button" class="secondary-btn" id="btnTargetMinus">目標 －</button>
+              <button type="button" class="secondary-btn" id="btnTargetPlus">目標 ＋</button>
+            </div>
+          </div>
+
+          <div style="margin-top: 14px;">
+            <span class="metric-label">今日雪質腳感</span>
+            <div class="chip-group" id="snowFeelChips"></div>
+          </div>
+
+          <div style="margin-top: 12px;">
+            <span class="metric-label">腿部與核心疲勞度</span>
+            <div class="chip-group" id="fatigueChips"></div>
+            <div id="fatigueWarningBox" class="verdict-banner" style="display:none; margin-top:8px; margin-bottom:0; border-left-color: var(--status-warn);">
+              ⚠️ <strong>鐵腿休息提醒：</strong>連續高強度刻滑非常消耗大腿前側與膝蓋肌群，建議明天安排泡溫泉休息日，或改去寬緩坡輕鬆滑行避免受傷！
+            </div>
+          </div>
+
+          <div style="margin-top: 12px;">
+            <label for="textareaTodayNote" class="metric-label" style="margin-bottom:4px;">
+              課後體感／固定器角度感受／跟拍影片檢討筆記
+            </label>
+            <textarea id="textareaTodayNote" class="textarea-input" rows="3" placeholder="例如：今天把後腳調成 +9 度後，腳跟側入彎順超多，鐘鳴之丘早場成功摸到雪！"></textarea>
+          </div>
+
+          <p class="muted-note" id="boundSetupHint" style="margin: 8px 0 10px;"></p>
+
+          <button type="button" class="primary-btn" id="btnSaveTodayLog" style="width:100%; padding:13px;">
+            💾 儲存今日滑行日誌
+          </button>
+        </div>
+
+        <!-- 雪板打蠟週期與適溫色蠟建議管家 -->
+        <div class="card">
+          <h2 class="section-title" style="margin-bottom:6px;">🕯️ 雪板打蠟週期與溫度色蠟管家</h2>
+          <p class="muted-note" style="margin-bottom:10px;">
+            每儲存一天新日誌會自動累計磨耗天數（一般每滑 3～4 天建議補蠟一次），並依你選定的目標雪場預報溫度推薦色蠟：
+          </p>
+          <div id="waxManagerContainer"></div>
+        </div>
+
+        <!-- 固定器角度與站姿設定庫 -->
+        <div class="card">
+          <div class="section-title-row">
+            <h2 class="section-title">🔧 固定器角度與站姿紀錄</h2>
+            <button type="button" class="icon-pill-btn" id="btnToggleSetupForm">＋ 新增設定</button>
+          </div>
+          <p class="muted-note" style="margin-bottom:10px;">
+            練日式刻滑常會微調順向角度與背板前傾，點選套用即可綁定至今日滑行日誌比較手感。
+          </p>
+
+          <div id="setupListContainer"></div>
+
+          <div id="newSetupDrawer" class="search-drawer">
+            <div style="display:grid; gap:8px;">
+              <input type="text" id="inputSetupName" class="text-input" placeholder="設定名稱（例：全順向硬雪測試組）" />
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                <input type="text" id="inputFrontAngle" class="text-input" placeholder="前腳角度（例：+27°）" />
+                <input type="text" id="inputRearAngle" class="text-input" placeholder="後腳角度（例：+12°）" />
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                <input type="text" id="inputStanceWidth" class="text-input" placeholder="站距寬度（例：51 公分）" />
+                <input type="text" id="inputForwardLean" class="text-input" placeholder="背板前傾（例：前2後3格）" />
+              </div>
+              <input type="text" id="inputSetupNote" class="text-input" placeholder="備註（例：使用硬板搭配）" />
+              <button type="button" class="primary-btn" id="btnCreateSetup">確認新增並套用</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 本季 15~20 天滑行儀表板與歷史日誌 -->
+        <div class="card">
+          <div class="section-title-row">
+            <h2 class="section-title">📅 本季滑行進度與日誌</h2>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <label for="inputSeasonTarget" class="metric-label">本季目標天數：</label>
+              <input type="number" id="inputSeasonTarget" class="text-input" min="1" max="100" style="width:68px; padding:5px 8px; text-align:center;" />
+            </div>
+          </div>
+
+          <div class="progress-bar-track">
+            <div id="seasonDaysBar" class="progress-bar-fill" style="width: 0%;"></div>
+          </div>
+
+          <div class="stats-4grid" id="seasonStatsGrid"></div>
+
+          <h3 class="section-title" style="font-size:0.96rem; margin:16px 0 8px;">歷史滑行日誌紀錄</h3>
+          <div id="savedLogsContainer"></div>
+
+          <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-color);">
+            <span class="metric-label" style="margin-bottom:6px;">跨裝置資料備份（換手機或清理瀏覽器前可匯出保存）</span>
+            <div class="quick-tool-row">
+              <button type="button" class="secondary-btn" id="btnExportBackup">⬇️ 匯出備份檔</button>
+              <button type="button" class="secondary-btn" id="btnTriggerImport">⬆️ 匯入還原</button>
+              <input type="file" id="inputImportFile" accept=".json,application/json" style="display:none;" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 底部五大按鈕手機導覽列 -->
+    <nav class="bottom-nav" aria-label="主功能切換">
+      <div class="bottom-nav-inner">
+        <button type="button" class="nav-tab-btn active" data-tab="tab-radar">
+          <span class="nav-tab-icon">🧭</span>
+          <span class="nav-tab-label">今日選場</span>
+        </button>
+        <button type="button" class="nav-tab-btn" data-tab="tab-guide">
+          <span class="nav-tab-icon">🏔️</span>
+          <span class="nav-tab-label">雪場交通</span>
+        </button>
+        <button type="button" class="nav-tab-btn" data-tab="tab-skills">
+          <span class="nav-tab-icon">🏂</span>
+          <span class="nav-tab-label">刻滑練功</span>
+        </button>
+        <button type="button" class="nav-tab-btn" data-tab="tab-video">
+          <span class="nav-tab-icon">📹</span>
+          <span class="nav-tab-label">影片檢視</span>
+        </button>
+        <button type="button" class="nav-tab-btn" data-tab="tab-log">
+          <span class="nav-tab-icon">🎯</span>
+          <span class="nav-tab-label">打卡日誌</span>
+        </button>
+      </div>
+    </nav>
+
+    <div id="toastMsg" class="toast-msg" role="status" aria-live="polite"></div>
+  </div>
+
+  <script>
+/**
+ * 刻滑雪伴 — 長野站東口住宿・大眾交通專屬雪場資料庫（共 18 座放射狀可達雪場）
+ * 100% 繁體中文介面
+ * 包含：東口下樓直達巴士、善光寺口直達巴士、新幹線／鐵道轉乘路線、購票刷卡提醒、回程末班車警戒與即時鏡頭
+ */
+window.SkiApp = window.SkiApp || {};
+
+window.SkiApp.NAGANO_STATION = {
+  name: '長野站東口',
+  lat: 36.6425,
+  lon: 138.1895
+};
+
+window.SkiApp.TRANSIT_FILTERS = [
+  { id: 'all', label: '全部長野圈（18座）' },
+  { id: 'direct_bus', label: '🚌 車站直達巴士（免轉乘）' },
+  { id: 'rail_transfer', label: '🚄 新幹線／鐵道轉乘（準時）' }
+];
+
+window.SkiApp.RESORTS = [
+  // ==================== 1. 戶狩溫泉滑雪場（重點收錄！） ====================
+  {
+    id: 'togari',
+    transitCategory: 'rail_transfer',
+    transitBadge: '🚄 新幹線／飯山線轉乘',
+    name: '戶狩溫泉滑雪場',
+    regionLabel: '北信飯山｜溫泉與寬坡刻滑秘境',
+    direction: '東北側（飯山市）',
+    lat: 36.9608,
+    lon: 138.4061,
+    elevationTop: 1155,
+    elevationBase: 400,
+    carvingRating: 4.8,
+    powderRating: 4.6,
+    windResistance: 4.3,
+    liveCamUrl: 'https://www.togari.jp/winter/',
+    liftStatusUrl: 'https://www.togari.jp/winter/gelande/',
+    carvingHighlight: '就在野澤溫泉對岸卻完全沒有擁擠觀光人潮！下部的「天馬區」與山腰「豚平高原」擁有極為寬敞平整的中緩壓雪道，練日式順向刻滑可以放心把彎畫滿，滑完雪道口直接泡「曉之湯」溫泉超享受！',
+    bestTrails: [
+      '天馬主壓雪道（雪道口正前方超寬闊中緩坡，坡度穩定極適合早場連續走刃）',
+      '豚平高原全景壓雪道（高處雪質乾冷緊實，視野遼闊可俯瞰千曲川平原）',
+      '五輪寬幅巡航道（中進階立刃加速名道，人少不怕側撞）'
+    ],
+    windNote: '山勢受鍋倉山環抱且海拔適中，抗風性比高山稜線雪場穩定許多；暴雪日樹林與雪道邊緣也有豐富新雪可玩。',
+    transitFromBase: {
+      hubName: '長野站東口',
+      eastExitWalk: '從東口走上 2 樓新幹線改札口（或 JR 在來線月台），步行約 4 分鐘',
+      method: '【最快】北陸新幹線至「飯山站」（11分）轉JR飯山線／計程車至雪場；或【免換火車】長野站搭 JR 飯山線直達「戶狩野澤溫泉站」（約58分）轉接駁巴士／計程車 7 分鐘即達天馬雪道口',
+      boardingSpot: '長野站新幹線 13・14 號月台 ／ 或 JR 飯山線 4 號月台',
+      ticketTip: '⚠️ 注意：JR 飯山線不能刷西瓜卡（Suica／ICOCA）！請在長野站售票機買紙本車票至「戶狩野澤溫泉站」（單程約 990～2,300 日圓視是否搭新幹線）。',
+      firstDepartureTip: '建議搭 06:58 JR 飯山線直達（07:56 到站），或搭 07:42 新幹線至飯山轉乘，08:30 開纜車直接搶頭香！',
+      lastReturnTip: '回程請留意「戶狩野澤溫泉站」往長野之 JR 飯山線班次（約每小時 1 班，建議搭 16:15～17:20 區間班次返回長野站），下山前先泡個曉之湯剛剛好！',
+      durationMin: 58,
+      morningSchedule: ['06:58', '07:42', '08:15', '08:26', '09:13'],
+      scheduleNote: '長野站出發往飯山／戶狩野澤溫泉站（含JR飯山線直達與新幹線轉乘參考時段）'
+    }
+  },
+
+  // ==================== 2. 菅平高原滑雪場 ====================
+  {
+    id: 'sugadaira',
+    transitCategory: 'rail_transfer',
+    transitBadge: '🚄 新幹線＋上田巴士',
+    name: '菅平高原滑雪場',
+    regionLabel: '長野東側｜日本刻滑選手聖地',
+    direction: '東南側（上田市）',
+    lat: 36.5333,
+    lon: 138.3381,
+    elevationTop: 1650,
+    elevationBase: 1250,
+    carvingRating: 5.0,
+    powderRating: 3.2,
+    windResistance: 4.5,
+    liveCamUrl: 'https://sugadaira-snowresort.com/livecamera/',
+    liftStatusUrl: 'https://sugadaira-snowresort.com/gelande/',
+    carvingHighlight: '全日本日式刻滑大神與技術選選手的大本營！內陸高海拔晴天率極高，雪質乾冷硬脆像冰沙一樣超咬鋼邊，到處都能看到頂尖刻滑高手！',
+    bestTrails: [
+      '大松山冠軍壓雪道（寬闊且坡度均勻完美，滿滿日式刻滑好手切磋）',
+      '太郎山家庭寬幅道（早晨麵條雪極度平整，練連續提早換刃首選）',
+      '日出區超寬緩中坡（適合練大角度低姿摸雪與順向站姿微調）'
+    ],
+    windNote: '當北邊白馬、妙高、野澤刮暴風雪視線白茫茫時，菅平常常是萬里無雲的大晴天！是極佳的「追太陽刻滑備案」。',
+    transitFromBase: {
+      hubName: '長野站東口',
+      eastExitWalk: '從東口上手扶梯至 2 樓北陸新幹線改札口，步行約 4 分鐘',
+      method: '北陸新幹線往東京方向至「上田站」（僅 12 分鐘），出上田站お城口（東側）3 號站牌轉搭「上田巴士（菅平高原線）」直達（約 55 分鐘）',
+      boardingSpot: '長野站新幹線 11・12 號月台 → 上田站 3 號巴士乘車處',
+      ticketTip: '新幹線自由席至上田約 1,550 日圓；上田巴士車資約 500 日圓（上田市補助公車票價超便宜！建議自備千圓鈔與零錢於下車投現，在「ダボス」或「菅平高原アリーナ」下車）。',
+      firstDepartureTip: '搭 07:08 或 07:35 新幹線至上田站，完美銜接 07:45 上田站發車首班巴士，08:40 抵達雪場！',
+      lastReturnTip: '回程上田巴士往「上田站」末班車約在 16:40～17:15 左右發車，請務必在 16:15 前結束滑行前往公車站牌！',
+      durationMin: 72,
+      morningSchedule: ['07:08', '07:35', '08:16', '08:55'],
+      scheduleNote: '長野站搭新幹線往「上田站」銜接菅平早班巴士之推薦發車時刻'
+    }
+  },
+
+  // ==================== 3. 戶隱滑雪場 ====================
+  {
+    id: 'togakushi',
+    transitCategory: 'direct_bus',
+    transitBadge: '🚌 善光寺口直達巴士',
+    name: '戶隱滑雪場',
+    regionLabel: '長野近郊｜高品質壓雪刻滑秘境',
+    direction: '西北近郊（戶隱連峰）',
+    lat: 36.7686,
+    lon: 138.0758,
+    elevationTop: 1748,
+    elevationBase: 1200,
+    carvingRating: 4.9,
+    powderRating: 3.8,
+    windResistance: 4.3,
+    liveCamUrl: 'https://www.togakushi-21.jp/snow/',
+    liftStatusUrl: 'https://www.togakushi-21.jp/snow/gelande/',
+    carvingHighlight: '離長野站超近的壓雪品質模範生！乾冷內陸粉雪壓實後緊實又有韌性，外國觀光客極少，不用怕滑大彎被後方新手撞上。',
+    bestTrails: [
+      '瑪瑙山主壓雪道（坡度穩定約18～22度，中高速高立刃過癮度滿分）',
+      '越水中央寬幅雪道（正對戶隱連峰絕景，練完整半圓弧控速最棒）',
+      '白樺林間緩中坡（大風天避風練順向基本功首選）'
+    ],
+    windNote: '中下部有茂密森林擋風，抗風能力優於白馬高山區；雪面視覺對比極清晰。',
+    transitFromBase: {
+      hubName: '長野站東口',
+      eastExitWalk: '從東口走上 2 樓穿過東西自由通道至「善光寺口」，下樓左轉即達 7 號站牌（步行約 6 分鐘）',
+      method: '阿爾卑斯交通巴士（戶隱高原線）免轉乘直達「戶隱滑雪場」門口',
+      boardingSpot: '長野站「善光寺口」7 號巴士乘車處（阿爾卑斯巴士售票處正前方）',
+      ticketTip: '💡 省錢秘訣：強烈建議先在 7 號站牌旁的「阿爾卑斯巴士售票窗口」購買【來回巴士＋戶隱一日雪票套票】（約 7,000 多日圓，比單買省超多！）；單程購票可付現或刷 KURURU 卡（不支援西瓜卡）。',
+      firstDepartureTip: '搭 07:00 或 07:40 早班巴士，約 60 分鐘直達雪場越水中心門口！',
+      lastReturnTip: '⚠️ 回程「戶隱滑雪場」往長野站末班巴士較早（約 16:30～17:00 發車），建議 16:00 前下山到候車室準備搭車！',
+      durationMin: 60,
+      morningSchedule: ['07:00', '07:40', '08:30', '09:30'],
+      scheduleNote: '長野站善光寺口 7 號站牌往戶隱滑雪場直達巴士早班時刻'
+    }
+  },
+
+  // ==================== 4. 栂池高原滑雪場 ====================
+  {
+    id: 'tsugaike',
+    transitCategory: 'direct_bus',
+    transitBadge: '🚌 東口下樓直達巴士',
+    name: '栂池高原滑雪場',
+    regionLabel: '白馬北段｜1200公尺超寬緩坡',
+    direction: '西側（白馬・小谷）',
+    lat: 36.7547,
+    lon: 137.8686,
+    elevationTop: 1704,
+    elevationBase: 800,
+    carvingRating: 4.9,
+    powderRating: 4.3,
+    windResistance: 4.2,
+    liveCamUrl: 'https://www.tsugaike.gr.jp/snow',
+    liftStatusUrl: 'https://www.tsugaike.gr.jp/snow/gelande',
+    carvingHighlight: '擁有寬達 1,200 公尺的傳奇緩坡「鐘鳴之丘」，完全不用怕坡太陡失速或撞到人，是全長野最適合大膽嘗試「低姿摸雪」與「大順向新角度」的練功天堂！',
+    bestTrails: [
+      '鐘鳴之丘超寬壓雪道（寬度破千公尺、坡度8～12度，安心練摸雪與走刃細線）',
+      '白樺中級壓雪道（坡度約18度，早鳥壓雪平整順暢）',
+      '漢之木長距離壓雪段（搭廂型纜車從中段一路刻滑下山超長超爽）'
+    ],
+    windNote: '就算白馬高處強風導致八方或栂池山頂停駛，山腳超寬的「鐘鳴之丘」高速四人纜車幾乎風雨無阻照常營運！',
+    transitFromBase: {
+      hubName: '長野站東口',
+      eastExitWalk: '住東口超爽！飯店下樓走路 2～4 分鐘直達東口 26 號巴士站牌，免爬樓梯過車站！',
+      method: '阿爾卑斯特急巴士（長野－白馬線）免轉乘直達終點「栂池高原」站（行李艙可放大板袋）',
+      boardingSpot: '長野站「東口」26 號巴士乘車處',
+      ticketTip: '單程約 2,800～3,000 日圓；可在東口站牌自動售票機買票、車上付現或直接刷「信用卡感應支付（Visa／Master／JCB）」（⚠️ 不支援西瓜卡 Suica）。部分班次可線上預約，大多為現場排隊自由入座。',
+      firstDepartureTip: '旺季早班 06:40 與 07:30 外國雪友較多，建議提前 20 分鐘下樓排隊，上車睡一覺就到鐘鳴之丘旁！',
+      lastReturnTip: '回程從「栂池高原」往長野站末班特急巴士約在 16:45～17:15 發車（它是白馬線起點站，上車保證有座位不用怕客滿！）。',
+      durationMin: 82,
+      morningSchedule: ['06:40', '07:30', '08:00', '08:20', '09:00'],
+      scheduleNote: '長野站東口 26 號站牌「長野－白馬栂池特急巴士」早班時刻'
+    }
+  },
+
+  // ==================== 5. 白馬五龍 ＆ 四七滑雪場 ====================
+  {
+    id: 'hakuba_goryu47',
+    transitCategory: 'direct_bus',
+    transitBadge: '🚌 東口下樓直達巴士',
+    name: '白馬五龍 ＆ 四七滑雪場',
+    regionLabel: '白馬南段｜東口巴士最快抵達',
+    direction: '西側（白馬村）',
+    lat: 36.6631,
+    lon: 137.8375,
+    elevationTop: 1676,
+    elevationBase: 750,
+    carvingRating: 4.7,
+    powderRating: 4.4,
+    windResistance: 4.0,
+    liveCamUrl: 'https://www.hakubaescal.com/winter/gelande/live/',
+    liftStatusUrl: 'https://www.hakubaescal.com/winter/gelande/',
+    carvingHighlight: '長野東口特急巴士進白馬谷的第一站（65分鐘即達）！遠見與飯森兩大超寬壓雪坡極適合早場練刻滑節奏，山頂還能滑過去四七區的北向乾冷好雪道。',
+    bestTrails: [
+      '遠見超寬壓雪主道（假日早上 7 點就有日出早鳥場，超寬麵條雪滑到飽）',
+      '飯森陽光寬緩坡（坡度均勻溫和，練提早換刃與屈伸起伏超順）',
+      '四七區一號與七號長壓雪道（北向背陽坡，到下午雪質依然乾冷硬實）'
+    ],
+    windNote: '山頂阿爾卑斯平風大時連接道可能暫關，但下部的遠見與飯森寬坡抗風極穩。',
+    transitFromBase: {
+      hubName: '長野站東口',
+      eastExitWalk: '東口下樓步行 2～4 分鐘直達 26 號站牌',
+      method: '阿爾卑斯特急巴士（長野－白馬線）至「白馬五龍（エスカルプラザ）」站下車即在雪場大樓門口',
+      boardingSpot: '長野站「東口」26 號巴士乘車處',
+      ticketTip: '單程約 2,500～2,700 日圓；支援東口售票機、現金或車上信用卡感應支付（不支援西瓜卡）。下車點「Escal Plaza」大樓地下室有超完善更衣室與寄物櫃！',
+      firstDepartureTip: '搭 06:40 首班車約 07:45 就到五龍大樓，換好裝備剛好搶 08:00 纜車第一趟麵條雪！',
+      lastReturnTip: '⚠️ 回程注意：特急巴士從栂池、八方一路開過來，傍晚尖峰（16:30～17:30）在五龍上車有時較滿，建議可提早一班或事先留意預約班次（最晚約 17:40 左右經過五龍）。',
+      durationMin: 65,
+      morningSchedule: ['06:40', '07:30', '08:00', '08:20', '09:00'],
+      scheduleNote: '長野站東口 26 號站牌往白馬五龍直達特急巴士早班時刻'
+    }
+  },
+
+  // ==================== 6. 白馬岩岳冰雪度假村 ====================
+  {
+    id: 'hakuba_iwatake',
+    transitCategory: 'direct_bus',
+    transitBadge: '🚌 東口下樓直達巴士',
+    name: '白馬岩岳冰雪度假村',
+    regionLabel: '白馬中段｜全景寬坡跟拍神場',
+    direction: '西側（白馬村）',
+    lat: 36.7161,
+    lon: 137.8614,
+    elevationTop: 1289,
+    elevationBase: 750,
+    carvingRating: 4.7,
+    powderRating: 4.0,
+    windResistance: 3.9,
+    liveCamUrl: 'https://iwatake-mountain-resort.com/winter',
+    liftStatusUrl: 'https://iwatake-mountain-resort.com/winter',
+    carvingHighlight: '360 度獨立山頭擁有大量坡度恰到好處（15～20度）的寬敞壓雪道！面對北阿爾卑斯連峰邊刻滑邊拍影片，畫面美到像雜誌封面！',
+    bestTrails: [
+      '山頂南側全景寬幅壓雪道（坡度超均勻、視野無敵，連續大彎首選）',
+      '陽光谷長距離壓雪道（一路順著地形起伏走刃下山超流暢）',
+      '山麓寬緩壓雪道（下午回山腳前的平順寬坡）'
+    ],
+    windNote: '全新升級的十人座高速廂型纜車抗風又快（7分鐘直上山頂），好天氣必衝！',
+    transitFromBase: {
+      hubName: '長野站東口',
+      eastExitWalk: '東口下樓步行 2～4 分鐘直達 26 號站牌',
+      method: '阿爾卑斯特急巴士（長野－白馬線）直達「白馬岩岳山麓」站（部分班次停八方巴士總站可轉免費接駁車 8 分鐘）',
+      boardingSpot: '長野站「東口」26 號巴士乘車處',
+      ticketTip: '單程約 2,600～2,800 日圓；支援東口售票機、現金與信用卡感應。上車前看清楚該班次是否有停靠「岩岳新田／岩岳山麓」。',
+      firstDepartureTip: '搭東口早班直達岩岳班次，約 75 分鐘即達新廂型纜車站口！',
+      lastReturnTip: '回程往長野站直達巴士末班約 16:50～17:15 經過岩岳（或搭免費接駁至八方巴士總站有更多班次可搭回長野）。',
+      durationMin: 75,
+      morningSchedule: ['06:40', '07:30', '08:00', '08:20'],
+      scheduleNote: '長野站東口 26 號站牌往白馬岩岳方向早班特急巴士時刻'
+    }
+  },
+
+  // ==================== 7. 白馬八方尾根滑雪場 ====================
+  {
+    id: 'hakuba_happo',
+    transitCategory: 'direct_bus',
+    transitBadge: '🚌 東口下樓直達巴士',
+    name: '白馬八方尾根滑雪場',
+    regionLabel: '白馬核心｜三千公尺長壓雪名道',
+    direction: '西側（白馬村）',
+    lat: 36.7022,
+    lon: 137.8322,
+    elevationTop: 1831,
+    elevationBase: 760,
+    carvingRating: 4.5,
+    powderRating: 4.8,
+    windResistance: 2.7,
+    liveCamUrl: 'https://www.happo-one.jp/gelande/livecamera/',
+    liftStatusUrl: 'https://www.happo-one.jp/gelande/condition/',
+    carvingHighlight: '晴朗無風的早晨八點，從山頂一路滑下長達 3,000 公尺的「雷森速降壓雪道」是所有刻滑人的朝聖清單！但近午人多易出雪包，適合早場搶頭香。',
+    bestTrails: [
+      '雷森速降長壓雪道（早晨 08:00～09:30 黃金麵條雪，高速大彎極致快感）',
+      '咲花北尾根寬緩坡（坡度平緩超寬敞，山頂風大時下部練走刃好地方）',
+      '全景中級壓雪道（山腰橫幅寬敞雪道，雪質乾冷好咬刃）'
+    ],
+    windNote: '⚠️ 高山稜線受強風影響極明顯，陣風超過每小時 35 公里時上部纜車常停駛！出門前務必點「官方纜車狀態」確認，若停駛直接改搭隔壁排去志賀或搭到栂池！',
+    transitFromBase: {
+      hubName: '長野站東口',
+      eastExitWalk: '東口下樓步行 2～4 分鐘直達 26 號站牌',
+      method: '阿爾卑斯特急巴士直達「白馬八方巴士總站」，步行 5～8 分鐘至名木山／亞當廂型纜車（或總站搭免費村內接駁）',
+      boardingSpot: '長野站「東口」26 號巴士乘車處',
+      ticketTip: '單程約 2,600～2,800 日圓；支援售票機、現金與信用卡感應。八方巴士總站室內有暖氣候車室、廁所與咖啡廳。',
+      firstDepartureTip: '搭 06:40 首班車 07:50 抵達八方總站，剛好趕上 08:00 第一班纜車壓雷森麵條雪！',
+      lastReturnTip: '回程從「白馬八方巴士總站」往長野站班次最密集，末班車約在 17:00～17:30（旺季熱門時段建議提早 20 分鐘至總站排隊）。',
+      durationMin: 70,
+      morningSchedule: ['06:40', '07:30', '08:00', '08:20', '09:00'],
+      scheduleNote: '長野站東口 26 號站牌往白馬八方巴士總站早班時刻'
+    }
+  },
+
+  // ==================== 8. 志賀高原（燒額山・一之瀨） ====================
+  {
+    id: 'shiga_yakebitai',
+    transitCategory: 'direct_bus',
+    transitBadge: '🚌 東口下樓直達巴士',
+    name: '志賀高原（燒額山・一之瀨）',
+    regionLabel: '志賀核心｜兩千公尺極品乾雪',
+    direction: '東側（山之內町）',
+    lat: 36.7592,
+    lon: 138.5169,
+    elevationTop: 2009,
+    elevationBase: 1550,
+    carvingRating: 4.9,
+    powderRating: 4.5,
+    windResistance: 4.4,
+    liveCamUrl: 'https://www.shigakogen-ski.or.jp/livecam/',
+    liftStatusUrl: 'https://www.princehotels.co.jp/ski/shiga/winter/coursemap/',
+    carvingHighlight: '山腳基地海拔就高達 1,550 公尺！當白馬或飯山氣溫偏高下濕雪時，燒額山與一之瀨依然是零下極品奶油乾雪，壓雪車整備水準更是世界頂尖！',
+    bestTrails: [
+      '燒額山奧林匹克壓雪道（雪質硬脆紮實、坡度穩定，高立刃咬地力驚人）',
+      '燒額山南館長距離巡航道（2.5公里針葉林包圍，陰天視線反差依然超清楚）',
+      '一之瀨正面超寬壓雪道（超寬中斜坡，從燒額山滑過去互通超方便）'
+    ],
+    windNote: '燒額山擁有兩座高速大型廂型纜車且林間遮蔽極佳，大風天或偏暖天選這裡幾乎零失誤！',
+    transitFromBase: {
+      hubName: '長野站東口',
+      eastExitWalk: '住東口超近！下樓走到「東口 23 號巴士站牌」只要 2～3 分鐘！',
+      method: '長電急行巴士（志賀高原線）免轉乘直達「一之瀨」或「燒額山王子飯店（西館／南館／東館）」門口！',
+      boardingSpot: '長野站「東口」23 號巴士乘車處',
+      ticketTip: '單程至一之瀨／燒額山約 2,500～2,900 日圓；支援現金、車上信用卡感應支付或東口自動售票機買票（不支援西瓜卡），免預約直接排隊上車。',
+      firstDepartureTip: '東口首班急行巴士 08:15 發車（約 09:35 抵燒額山）；若想 08:30 一開門就滑，也可從善光寺口地下搭「長野電鐵特急（06:50頃）」至湯田中站轉路線巴士！',
+      lastReturnTip: '⚠️ 回程「燒額山／一之瀨」往長野站東口直達急行巴士末班約在 16:00～16:40 發車（錯過直達車就得搭普通公車下山到湯田中站轉電車回長野喔！）。',
+      durationMin: 80,
+      morningSchedule: ['08:15', '09:10', '09:45'],
+      scheduleNote: '長野站東口 23 號站牌「志賀高原急行巴士」直達時刻'
+    }
+  },
+
+  // ==================== 9. 志賀高原（奧志賀高原） ====================
+  {
+    id: 'okushiga',
+    transitCategory: 'direct_bus',
+    transitBadge: '🚌 東口下樓直達巴士',
+    name: '奧志賀高原滑雪場',
+    regionLabel: '志賀最深處｜極致靜謐長壓雪道',
+    direction: '東側（志賀最北端）',
+    lat: 36.7836,
+    lon: 138.5261,
+    elevationTop: 2000,
+    elevationBase: 1500,
+    carvingRating: 4.8,
+    powderRating: 4.7,
+    windResistance: 4.3,
+    liveCamUrl: 'https://okushigakogenresort.com/',
+    liftStatusUrl: 'https://okushigakogenresort.com/ski/slopes/',
+    carvingHighlight: '位於志賀高原最深處終點站，天然純雪不靠人工造雪！人潮比前山少非常多，3 公里山頂下山壓雪巡航道雪質綿密緊實，與隔壁燒額山完全滑行互通。',
+    bestTrails: [
+      '奧志賀下山長距離壓雪巡航道（2.2～3公里穩定中緩坡，一路刻滑到底超享受）',
+      '第三高速纜車寬幅中斜坡（海拔近兩千公尺，下午三點都還有好雪質）',
+      '第一緩坡練習區（超安靜寬敞，專心調整順向骨盆動作零干擾）'
+    ],
+    windNote: '廂型纜車與高速帶罩纜車完善，高海拔保證全季乾冷粉雪。',
+    transitFromBase: {
+      hubName: '長野站東口',
+      eastExitWalk: '東口下樓步行 2～3 分鐘直達 23 號巴士站牌',
+      method: '長電急行巴士（志賀高原線）免轉乘一路坐到終點站「奧志賀高原飯店」下車即雪道！',
+      boardingSpot: '長野站「東口」23 號巴士乘車處',
+      ticketTip: '單程約 3,000 日圓；支援信用卡感應支付或現金／東口售票機。回程因為是起點站，上車第一個選位子保證有座！',
+      firstDepartureTip: '搭 08:15 東口急行巴士直達終點站（約 92 分鐘），滑完還可一路滑去燒額山再從燒額山上車回長野！',
+      lastReturnTip: '回程從終點「奧志賀高原飯店」往長野站東口末班直達巴士約 15:55～16:20 發車，請留意飯店門口站牌時刻！',
+      durationMin: 92,
+      morningSchedule: ['08:15', '09:10'],
+      scheduleNote: '長野站東口 23 號站牌直達終點「奧志賀高原」早班時刻'
+    }
+  },
+
+  // ==================== 10. 野澤溫泉滑雪場 ====================
+  {
+    id: 'nozawa',
+    transitCategory: 'direct_bus',
+    transitBadge: '🚌 東口直達 或 🚄 新幹線',
+    name: '野澤溫泉滑雪場',
+    regionLabel: '北信名場｜兩公里高原寬壓雪道',
+    direction: '東北側（野澤溫泉村）',
+    lat: 36.9233,
+    lon: 138.4517,
+    elevationTop: 1650,
+    elevationBase: 565,
+    carvingRating: 4.6,
+    powderRating: 4.8,
+    windResistance: 4.0,
+    liveCamUrl: 'https://nozawaski.com/report/',
+    liftStatusUrl: 'https://nozawaski.com/report/',
+    carvingHighlight: '搭新長坂十人座直線廂型纜車 8 分鐘直上「上之平高原」，迎面就是長達 2 公里、超寬廣的高原壓雪大道！滑完還能在溫泉街泡免費外湯消除乳酸。',
+    bestTrails: [
+      '上之平高原超寬壓雪大道（海拔1200～1400公尺雪質極佳，連滑十趟刻滑都不膩）',
+      '天際線4.5公里稜線壓雪道（中進階高速巡航名道，風景震撼但留意兩側寬度）',
+      '天堂高原寬幅雪道（緊接上之平下方的超寬中緩斜坡）'
+    ],
+    windNote: '新長坂廂型纜車抗風極強；大雪天山頂霧濃時可退回日影區與林間道。',
+    transitFromBase: {
+      hubName: '長野站東口',
+      eastExitWalk: '【方案A】東口下樓走 3 分鐘到 24 號巴士站牌；【方案B】走上 2 樓搭新幹線 11 分鐘至飯山站轉直達巴士（最快！）',
+      method: '【最快推薦】北陸新幹線至「飯山站」（11分）轉「野澤溫泉Liner巴士」（25分直達長坂纜車附近）；或【免轉乘】長野站東口 24 號搭長電直達巴士（約 75 分）',
+      boardingSpot: '長野站新幹線 13・14 號月台（或東口 24 號直達巴士站牌）',
+      ticketTip: '飯山站轉野澤 Liner 巴士單程 600 日圓（飯山站一樓售票機買票或付現）；長野東口直達巴士單程約 2,000 日圓（每日班次較少，新幹線＋飯山巴士班次最多最彈性！）。',
+      firstDepartureTip: '想搶 08:30 開門第一趟：搭 07:05 或 07:42 新幹線到飯山站接野澤 Liner 巴士；想免轉乘睡到飽：搭東口 24 號 08:15 直達巴士！',
+      lastReturnTip: '回程「野澤溫泉中央總站」往飯山站 Liner 末班車到晚上 17:30～19:00 都有（接新幹線回長野超彈性，可以在溫泉街吃飽泡完湯再回長野站！）；若搭直達長野站巴士末班約 16:15 發車。',
+      durationMin: 55,
+      morningSchedule: ['07:05', '07:42', '08:15', '08:45'],
+      scheduleNote: '07:05／07:42／08:45 為新幹線轉飯山巴士；08:15 為長野東口 24 號免轉乘直達巴士'
+    }
+  },
+
+  // ==================== 11. 妙高杉之原滑雪場 ====================
+  {
+    id: 'myoko_suginohara',
+    transitCategory: 'rail_transfer',
+    transitBadge: '🚄 北信濃線＋巴士',
+    name: '妙高杉之原滑雪場',
+    regionLabel: '妙高高原｜8.5公里超長刻滑神場',
+    direction: '北側（新潟妙高市）',
+    lat: 36.8542,
+    lon: 138.1492,
+    elevationTop: 1855,
+    elevationBase: 731,
+    carvingRating: 4.9,
+    powderRating: 4.5,
+    windResistance: 4.1,
+    liveCamUrl: 'https://www.princehotels.co.jp/ski/myoko/winter/',
+    liftStatusUrl: 'https://www.princehotels.co.jp/ski/myoko/winter/coursemap/',
+    carvingHighlight: '最長滑行距離達 8.5 公里、高低差 1,124 公尺！整座山滿滿又寬又直的中緩壓雪大道，一趟從山頂刻下來大腿直接燃燒，是練連續換刃耐力的夢幻神場！',
+    bestTrails: [
+      '全景超寬幅壓雪道（寬闊平坦的中緩坡，早場麵條雪品質極高）',
+      '杉之原白樺長距離巡航道（坡度穩定綿延數公里，練屈伸節奏超爽）',
+      '三田原高速長壓雪道（山腰超寬闊中斜坡，適合中高速高立刃大彎）'
+    ],
+    windNote: '廂型纜車直上山腰且兩側高大針葉林擋風，抗風性與視線反差皆相當優秀。',
+    transitFromBase: {
+      hubName: '長野站東口',
+      eastExitWalk: '從東口走上 2 樓至「信濃鐵道（北信濃線）」改札口，步行約 5 分鐘',
+      method: '信濃鐵道「北信濃線」直達終點「妙高高原站」（約 44 分鐘），出站轉搭妙高市營巴士（杉野澤線）約 18 分鐘直達雪場',
+      boardingSpot: '長野站 2・3・5 號在來線月台（往妙高高原方向）',
+      ticketTip: '⚠️ 重要提醒：信濃鐵道「北信濃線」目前不支援西瓜卡（Suica）！請務必在長野站信濃鐵道自動售票機購買紙本車票至妙高高原站（單程 850 日圓），公車約 350～500 日圓（準備零錢投現）。',
+      firstDepartureTip: '搭 06:51 或 07:21 北信濃線電車至妙高高原站，出站剛好無縫接上往杉之原的早班巴士！',
+      lastReturnTip: '回程請務必先拍下杉之原停車場公車站牌回「妙高高原站」的時刻表（末班公車約 16:30～17:05 左右，接北信濃線電車每小時皆有車回長野站）。',
+      durationMin: 68,
+      morningSchedule: ['06:51', '07:21', '07:59', '08:33'],
+      scheduleNote: '長野站「北信濃線」往妙高高原站早班電車時刻'
+    }
+  },
+
+  // ==================== 12. 赤倉觀光度假村（妙高） ====================
+  {
+    id: 'akakura_kanko',
+    transitCategory: 'rail_transfer',
+    transitBadge: '🚄 北信濃線＋10分接駁',
+    name: '赤倉觀光度假村滑雪場',
+    regionLabel: '妙高核心｜4.5公里紅頂飯店長壓雪',
+    direction: '北側（新潟妙高市）',
+    lat: 36.8858,
+    lon: 138.1772,
+    elevationTop: 1500,
+    elevationBase: 740,
+    carvingRating: 4.8,
+    powderRating: 4.7,
+    windResistance: 4.1,
+    liveCamUrl: 'https://akr-ski.com/livecamera/',
+    liftStatusUrl: 'https://akr-ski.com/gelande/',
+    carvingHighlight: '人稱「赤觀」的經典名場！從山腳搭妙高高原天空廂型纜車直上山腰經典紅頂飯店，一路擁有縱向超長且坡度穩定的高品質壓雪道，日本刻滑玩家極多！',
+    bestTrails: [
+      '飯店B與C長距離主壓雪道（從紅頂飯店一路滑回山腳纜車站，雪道寬且壓雪極紮實）',
+      '冠軍B中級壓雪道（高處乾冷粉雪壓實，咬刃感一流）',
+      '飯店前寬緩全景坡（視野極開闊，適合微調站姿與拍滑行照）'
+    ],
+    windNote: '主力廂型纜車與高速帶罩纜車抗風舒適，大雪日更是妙高頂級粉雪場！',
+    transitFromBase: {
+      hubName: '長野站東口',
+      eastExitWalk: '從東口走上 2 樓至信濃鐵道改札口，步行約 5 分鐘',
+      method: '信濃鐵道「北信濃線」直達「妙高高原站」（44分），出站轉搭赤倉線市營巴士或計程車僅 8～10 分鐘即達天空纜車站口！',
+      boardingSpot: '長野站北信濃線月台 → 妙高高原站前巴士站',
+      ticketTip: '⚠️ 北信濃線需於長野站售票機買紙本票（850 日圓，不可刷西瓜卡）；妙高高原站到赤觀公車約 290～400 日圓（若 2～3 人同行搭站前計程車約 1,800 日圓 8 分鐘直達超快！）。',
+      firstDepartureTip: '搭 06:51 或 07:21 北信濃線電車，不到八點半就能站在天空廂型纜車排頭香！',
+      lastReturnTip: '回程赤觀往妙高高原站末班巴士約 16:45～17:15（亦可叫計程車 8 分鐘回車站，北信濃線電車到晚上 21:00 都有車回長野站）。',
+      durationMin: 60,
+      morningSchedule: ['06:51', '07:21', '07:59', '08:33'],
+      scheduleNote: '長野站「北信濃線」往妙高高原站早班電車時刻'
+    }
+  },
+
+  // ==================== 13. 黑姬高原滑雪公園 ====================
+  {
+    id: 'kurohime',
+    transitCategory: 'rail_transfer',
+    transitBadge: '🚄 北信濃線＋12分巴士',
+    name: '黑姬高原滑雪公園',
+    regionLabel: '信濃町｜清幽超寬坡包場練功',
+    direction: '北側（長野信濃町）',
+    lat: 36.8194,
+    lon: 138.1611,
+    elevationTop: 1220,
+    elevationBase: 820,
+    carvingRating: 4.7,
+    powderRating: 3.7,
+    windResistance: 4.5,
+    liveCamUrl: 'https://kurohime-kogen.co.jp/snow/',
+    liftStatusUrl: 'https://kurohime-kogen.co.jp/snow/',
+    carvingHighlight: '離長野站車程不到一小時的清幽練功寶地！雪道極寬、坡度毫無突兀落差，人少到像包場一樣，想架腳架自拍慢動作檢視立刃角度，這裡絕對是第一名！',
+    bestTrails: [
+      '黑姬家庭超寬壓雪大斜坡（寬敞無死角，大膽練橫向走完半圓弧零壓力）',
+      '白樺與落葉松中級壓雪道（因為人少，到中午十二點都還留著早上的麵條雪紋路！）'
+    ],
+    windNote: '背靠黑姬山屏障，強風停駛機率在長野圈幾乎是最低等級，大風避風首選之一。',
+    transitFromBase: {
+      hubName: '長野站東口',
+      eastExitWalk: '從東口走上 2 樓至信濃鐵道改札口，步行約 5 分鐘',
+      method: '信濃鐵道「北信濃線」至「黑姬站」（僅 36 分鐘），出站轉搭長電巴士（黑姬高原線）約 12 分鐘直達',
+      boardingSpot: '長野站北信濃線月台 → 黑姬站前巴士站',
+      ticketTip: '⚠️ 北信濃線需買紙本車票（長野至黑姬 660 日圓，不可刷西瓜卡）；黑姬站接駁巴士單程約 400 日圓付現。來回交通費不到兩千日圓超划算！',
+      firstDepartureTip: '搭 07:21 或 07:59 北信濃線電車至黑姬站，出站無縫銜接巴士，08:30 開滑剛剛好！',
+      lastReturnTip: '回程雪場往「黑姬站」末班接駁巴士約在 16:30～17:00 發車，請先在下車處確認當日回程巴士時刻！',
+      durationMin: 52,
+      morningSchedule: ['06:51', '07:21', '07:59', '08:33'],
+      scheduleNote: '長野站「北信濃線」往黑姬站早班電車時刻'
+    }
+  },
+
+  // ==================== 14. 木島平（浪漫之神滑雪場） ====================
+  {
+    id: 'kijimadaira',
+    transitCategory: 'rail_transfer',
+    transitBadge: '🚄 新幹線11分＋接駁15分',
+    name: '木島平（浪漫之神滑雪場）',
+    regionLabel: '北信飯山｜800公尺超寬坡35分快達',
+    direction: '東北側（木島平村）',
+    lat: 36.8286,
+    lon: 138.4064,
+    elevationTop: 1351,
+    elevationBase: 550,
+    carvingRating: 4.7,
+    powderRating: 4.1,
+    windResistance: 4.3,
+    liveCamUrl: 'https://kijimadaira-ski.com/',
+    liftStatusUrl: 'https://kijimadaira-ski.com/course/',
+    carvingHighlight: '從長野站搭新幹線加接駁車最快 35 分鐘就到！中央擁有寬達 800 公尺的扇形超寬廣壓雪大道，平日人少空曠，想練全速大迴轉刻滑爽度破表！',
+    bestTrails: [
+      '天空超寬幅中央壓雪大道（寬達800公尺的超大開放斜坡，怎麼橫切都不怕撞人）',
+      '海洋中級長壓雪道（坡度穩定好抓換刃節奏）'
+    ],
+    windNote: '中下部超寬坡纜車極少因風停駛（山頂最陡的先鋒45度陡坡僅視積雪開放，刻滑集中在中下部超寬坡即可）。',
+    transitFromBase: {
+      hubName: '長野站東口',
+      eastExitWalk: '從東口走上 2 樓新幹線改札口，步行約 4 分鐘',
+      method: '北陸新幹線至「飯山站」（僅 11 分鐘！），從斑尾口／千曲川口轉搭「木島平雪場直達接駁巴士」僅 15～18 分鐘直達雪場中心！',
+      boardingSpot: '長野站新幹線 13・14 號月台 → 飯山站前木島平接駁站牌',
+      ticketTip: '新幹線自由席至飯山約 1,420 日圓；飯山站往木島平雪場接駁巴士多為免費或銅板價（約 0～500 日圓依當季公告），是離飯山新幹線站最近的雪場！',
+      firstDepartureTip: '搭 07:42 或 08:15 新幹線至飯山站，銜接 08:05／08:40 接駁車，不到九點就站上 800 公尺大寬坡！',
+      lastReturnTip: '回程雪場往「飯山站」末班接駁巴士約在 16:30～17:10 發車，15 分鐘就回到飯山站搭新幹線回長野！',
+      durationMin: 38,
+      morningSchedule: ['07:05', '07:42', '08:15', '09:05'],
+      scheduleNote: '長野站北陸新幹線往「飯山站」銜接木島平接駁車時段'
+    }
+  },
+
+  // ==================== 15. 斑尾高原滑雪場 ====================
+  {
+    id: 'madarao',
+    transitCategory: 'rail_transfer',
+    transitBadge: '🚌 東口直達 或 🚄 新幹線',
+    name: '斑尾高原滑雪場',
+    regionLabel: '飯山北側｜暴雪追粉首選大本營',
+    direction: '北側（飯山市）',
+    lat: 36.8519,
+    lon: 138.2889,
+    elevationTop: 1382,
+    elevationBase: 910,
+    carvingRating: 4.3,
+    powderRating: 4.9,
+    windResistance: 4.2,
+    liveCamUrl: 'https://www.madarao.jp/ski/livecamera',
+    liftStatusUrl: 'https://www.madarao.jp/ski/conditions',
+    carvingHighlight: '長野追粉必去「斑粉」聖地！當半夜大降雪切到追粉模式時排名前茅；好天氣時中央碗狀地形的「水晶道」與「巨人道」也是相當寬敞舒服的壓雪中坡。',
+    bestTrails: [
+      '水晶寬幅壓雪道（寬闊平順的中緩坡，熱身走刃超舒服）',
+      '巨人主壓雪道（視野開闊的中央中斜坡）',
+      '天堂寬緩雪道（適合早晨第一趟找腳感）'
+    ],
+    windNote: '碗狀森林地形比白馬高山區更擋海風，大雪天樹林與雪道邊界反差清楚。',
+    transitFromBase: {
+      hubName: '長野站東口',
+      eastExitWalk: '走上 2 樓搭新幹線至飯山站（或旺季東口 24 號亦有直達急行巴士需預約）',
+      method: '北陸新幹線至「飯山站」（11分），於千曲川口轉搭「長電斑尾線社區巴士」（約 30 分鐘）直達斑尾高原飯店前',
+      boardingSpot: '長野站新幹線 13・14 號月台 → 飯山站巴士站',
+      ticketTip: '新幹線自由席約 1,420 日圓＋飯山站往斑尾巴士單程 700 日圓（準備現金投幣）；旺季亦有長野站東口直達斑尾預約制急行巴士。',
+      firstDepartureTip: '搭 07:05 或 07:42 新幹線至飯山站銜接早班斑尾巴士，約 55 分鐘抵達雪場！',
+      lastReturnTip: '回程「斑尾高原飯店」往飯山站末班巴士約在 16:40～17:20 發車，請留意飯店前站牌時刻表！',
+      durationMin: 55,
+      morningSchedule: ['07:05', '07:42', '08:15', '09:05'],
+      scheduleNote: '長野站北陸新幹線往飯山站銜接斑尾巴士早班時段'
+    }
+  },
+
+  // ==================== 16. 龍王滑雪公園 ====================
+  {
+    id: 'ryuoo',
+    transitCategory: 'rail_transfer',
+    transitBadge: '🚄 長電特急＋免費接駁',
+    name: '龍王滑雪公園',
+    regionLabel: '北志賀｜超寬山麓緩坡與雲海絕景',
+    direction: '東北東（山之內町）',
+    lat: 36.7797,
+    lon: 138.4525,
+    elevationTop: 1930,
+    elevationBase: 850,
+    carvingRating: 4.5,
+    powderRating: 4.4,
+    windResistance: 4.0,
+    liveCamUrl: 'https://ryuoo.com/winter/live_camera/',
+    liftStatusUrl: 'https://ryuoo.com/winter/gelande/',
+    carvingHighlight: '山腳谷區擁有超長又寬廣的平緩壓雪區，日本非常多單板平花與日式刻滑年輕高手聚集在此練基本功；搭世界最大級166人座纜車上山頂還有壯觀雲海平台與高海拔乾粉壓雪道！',
+    bestTrails: [
+      '山麓谷區第一至第三超寬壓雪緩中坡（滿滿日本單板高手練順向刻滑與平花）',
+      '山頂天空區乾雪壓雪道（海拔近1900公尺，雪質乾冷不融化，風景絕美）'
+    ],
+    windNote: '強風時大型山頂纜車可能暫停，但山腳超寬谷區幾乎不受大風影響（連接山頂與山腳的木落坡為未壓雪陡坡，不滑陡坡也可直接搭大纜車上下山超貼心！）。',
+    transitFromBase: {
+      hubName: '長野站東口',
+      eastExitWalk: '穿過車站自由通道至善光寺口地下 1 樓「長野電鐵長野站」，步行約 6 分鐘',
+      method: '長野電鐵特急（雪猴號／A特急）直達終點「湯田中站」（約 45 分鐘），出站轉搭「龍王免費接駁巴士」（約 20 分鐘）直達雪場！',
+      boardingSpot: '長野電鐵長野站（善光寺口地下B1）→ 湯田中站前免費接駁車',
+      ticketTip: '⚠️ 長野電鐵不可刷西瓜卡！請在長電售票機買紙本票（普通車票 1,190 日圓＋特急券 100 日圓＝1,290 日圓），湯田中站到龍王接駁巴士完全免費！',
+      firstDepartureTip: '搭長電早班電車至湯田中站銜接首班免費接駁車，九點初即可開滑！',
+      lastReturnTip: '回程龍王往「湯田中站」末班免費接駁巴士約在 16:45～17:30 發車，湯田中回長野站電車班次密集到晚上九點都有！',
+      durationMin: 72,
+      morningSchedule: ['06:55', '07:45', '08:35', '09:15'],
+      scheduleNote: '長野電鐵往「湯田中站」銜接龍王免費接駁巴士早班參考時段'
+    }
+  },
+
+  // ==================== 17. 鹿島槍滑雪家庭公園 ====================
+  {
+    id: 'kashimayari',
+    transitCategory: 'direct_bus',
+    transitBadge: '🚌 東口巴士＋免費接駁',
+    name: '鹿島槍滑雪家庭公園',
+    regionLabel: '大町・白馬南端｜碗狀寬坡人少好滑',
+    direction: '西側（大町市）',
+    lat: 36.5975,
+    lon: 137.8286,
+    elevationTop: 1550,
+    elevationBase: 830,
+    carvingRating: 4.6,
+    powderRating: 4.0,
+    windResistance: 4.1,
+    liveCamUrl: 'https://www.kashimayari.net/snow/',
+    liftStatusUrl: 'https://www.kashimayari.net/snow/gelande/',
+    carvingHighlight: '位於白馬谷入口處卻少了白馬的擁擠人潮！中央廣場正對面的黑澤高原寬幅壓雪道坡度穩定適中，是一座能安靜專心刷趟數的好雪場。',
+    bestTrails: [
+      '黑澤高原超寬主壓雪道（正對中央休息大樓，寬敞平整極適合中速連續刻滑）',
+      '丸山長距離中級壓雪道（視野開闊，可遠眺安曇野平原）'
+    ],
+    windNote: '碗狀盆地地形具備良好避風效果。',
+    transitFromBase: {
+      hubName: '長野站東口',
+      eastExitWalk: '東口下樓步行 3 分鐘至 26 號站牌（或搭 JR 至松本／信濃大町轉免費接駁）',
+      method: '東口 26 號搭長野－大町／扇澤特急巴士（雷鳥Liner）至「信濃大町站／大町溫泉鄉」轉鹿島槍免費接駁巴士直達中央大樓',
+      boardingSpot: '長野站「東口」26 號巴士乘車處 → 大町溫泉鄉轉免費接駁',
+      ticketTip: '雷鳥 Liner 巴士單程約 2,200～2,600 日圓（支援信用卡感應與現金），銜接鹿島槍免費接駁車（建議出發前一天確認接駁時刻）。',
+      firstDepartureTip: '搭東口早班往大町方向特急巴士銜接免費接駁，約 75 分鐘抵達中央廣場。',
+      lastReturnTip: '回程鹿島槍免費接駁往大町／巴士站末班車約 16:30 發車，請留意中央大樓公告時刻。',
+      durationMin: 75,
+      morningSchedule: ['07:50', '09:00'],
+      scheduleNote: '長野站東口往大町方向巴士銜接鹿島槍接駁參考時段'
+    }
+  },
+
+  // ==================== 18. 輕井澤王子大飯店滑雪場（北信暴雪終極晴天救星！） ====================
+  {
+    id: 'karuizawa',
+    transitCategory: 'rail_transfer',
+    transitBadge: '🚄 新幹線30分直達！',
+    name: '輕井澤王子大飯店滑雪場',
+    regionLabel: '南向晴天救星｜暴風雪日避風王牌',
+    direction: '東南側（輕井澤町）',
+    lat: 36.3408,
+    lon: 138.6378,
+    elevationTop: 1155,
+    elevationBase: 940,
+    carvingRating: 4.5,
+    powderRating: 2.2,
+    windResistance: 4.9,
+    liveCamUrl: 'https://www.princehotels.co.jp/ski/karuizawa/winter/coursemap/',
+    liftStatusUrl: 'https://www.princehotels.co.jp/ski/karuizawa/winter/coursemap/',
+    carvingHighlight: '⭐ 長野15～20天長住必備王牌備案！當寒流最強導致白馬、妙高、野澤全線暴風雪大停纜車時，搭北陸新幹線往南 30 分鐘到輕井澤，晴天率高達 90%！硬實平整的人造壓雪早場超好練走刃，下午還能逛王子購物廣場放鬆恢復體力！',
+    bestTrails: [
+      '王子寬幅主壓雪道（早晨八點一開門硬脆平整，練基礎走刃細線超清楚）',
+      '平行中級壓雪道（坡度穩定均勻，適合練連續換刃節奏）',
+      '全景山頂長距離緩中道（陽光普照視線100分，跟拍影片絕不平光！）'
+    ],
+    windNote: '晴天率冠絕全日本、抗風性極高，幾乎不會因為暴雪停纜車，是長天數滑雪旅途中的「晴天恢復兼練功日」首選！',
+    transitFromBase: {
+      hubName: '長野站東口',
+      eastExitWalk: '從東口上手扶梯至 2 樓北陸新幹線改札口，步行僅 4 分鐘！',
+      method: '北陸新幹線（淺間號／白鷹號）免轉乘 30 分鐘直達「輕井澤站」！出南口走路 10 分鐘或搭免費接駁車 3 分鐘即達雪場！',
+      boardingSpot: '長野站新幹線 11・12 號月台（往東京方向）→ 輕井澤站南口',
+      ticketTip: '新幹線自由席單程約 3,270 日圓（若有買 JR 東京廣域／長野新潟周遊券可直接免費搭乘！）。',
+      firstDepartureTip: '搭 07:08 或 07:35 新幹線，07:39／08:05 就到輕井澤站，剛好趕上 08:00 開門的完美硬實麵條雪！',
+      lastReturnTip: '回程輕井澤站往長野站的新幹線一直到晚上 22:00 都有車！完全沒有末班公車壓力，滑完逛完街吃飽晚餐再搭新幹線 30 分鐘回東口飯店超愜意！',
+      durationMin: 35,
+      morningSchedule: ['06:42', '07:08', '07:35', '08:16', '08:55'],
+      scheduleNote: '長野站北陸新幹線直達「輕井澤站」（車程僅約 30 分鐘）早班時刻'
+    }
+  }
+];
+
+
+/**
+ * 單板日式刻滑（JSBA 風格）白話體感技能樹 ＆ 雪場卡關急救包
+ * 100% 繁體中文介面，用直覺體感與雪痕自檢取代生硬考級術語
+ * 結構預留 discipline 欄位供未來雙板擴充
+ */
+window.SkiApp = window.SkiApp || {};
+
+window.SkiApp.DISCIPLINES = [
+  {
+    id: 'snowboard_jsba',
+    name: '單板日式刻滑（順向走刃風格）',
+    active: true
+  }
+];
+
+window.SkiApp.CARVING_STAGES = [
+  {
+    id: 'stage_1',
+    discipline: 'snowboard_jsba',
+    order: 1,
+    name: '第一階段：順向站姿與純粹走刃',
+    summary: '先把「推雪煞車」戒掉，讓鋼邊自己咬進雪裡畫出乾淨細線',
+    skills: [
+      {
+        id: 's1_stance',
+        title: '順向站姿與骨盆朝向設定',
+        cue: '把固定器調成微順向或全順向後，滑行時想像「肚臍與後腳膝蓋微轉向板頭」，雙手自然放在腰際兩側像扶著機車把手，肩膀維持與雪面平行。',
+        check: '請朋友從正面拍或看影子：上半身是自然面向斜前方滑行方向，而不是像螃蟹一樣完全側身扭著脖子看路。',
+        pitfall: '只轉肩膀卻沒轉骨盆！如果骨盆卡在橫向、只硬扭肩膀，後腳一出力板尾就會飄掉推雪。'
+      },
+      {
+        id: 's1_toe_j',
+        title: '腳尖側（前刃）單彎細線走刃',
+        cue: '從直滑降開始，前腳腳尖微壓、雙膝往雪面方向柔軟跪出去，同時把骨盆往前推過鋼邊上方，讓雪板自己轉彎上坡停住。',
+        check: '停下來回頭看剛剛的雪痕：應該是一條像鉛筆畫過一樣「乾淨且深淺均勻的單一細線」，完全沒有刷刷聲推開的雪堆。',
+        pitfall: '上半身彎腰低頭看雪板、屁股往後噘！一噘屁股重心就離開鋼邊，前刃立刻跳刃打滑。'
+      },
+      {
+        id: 's1_heel_j',
+        title: '腳跟側（後刃）單彎細線走刃',
+        cue: '不是往後坐馬桶，而是「屈膝微蹲、腳尖在雪靴裡輕微勾起靠住鞋舌」，把後手輕輕帶到肚臍前方，視線看向要去的上坡處。',
+        check: '回頭看後刃雪痕是否也是一條不中斷的乾淨細線，且後腳大腿不會一趟下來就異常緊繃抽筋。',
+        pitfall: '後手甩到屁股後面導致「開肩」！後手一往後甩，板尾就會橫推出去變成搓雪煞車。'
+      },
+      {
+        id: 's1_center',
+        title: '彎中雙腳居中穩定踩實',
+        cue: '入彎瞬間前腳先帶一點壓力引導板頭咬雪，進到彎中時感覺「整塊腳底板前後平均踩在鋼邊上」，像站在體重計上穩定加壓。',
+        check: '過彎時雪板不會忽快忽慢或板頭浮起，能感覺到雪板彎曲回彈的支撐力。',
+        pitfall: '因為害怕速度而整個人縮在後腳！重心一退到後腳，板頭失去咬合力就完全轉不過來。'
+      }
+    ]
+  },
+  {
+    id: 'stage_2',
+    discipline: 'snowboard_jsba',
+    order: 2,
+    name: '第二階段：提早換刃與屈伸節奏',
+    summary: '掌握日式刻滑最迷人的流暢節奏，用完整圓弧控制速度',
+    skills: [
+      {
+        id: 's2_early_edge',
+        title: '落差線前「提早換刃」入彎',
+        cue: '上一個彎橫切過雪道準備換刃時，不要等板頭已經轉向山下衝出去才換刃！在雪板還斜斜橫跨雪道時，就先放平瞬間換上新鋼邊，讓重力幫你畫圓。',
+        check: '換刃時完全沒有往下直衝失控的恐懼感，板頭轉向山下時鋼邊早已深咬在雪裡。',
+        pitfall: '太晚換刃！等到板頭朝下加速才急忙立刃，結果只能猛推後腳煞車減速。'
+      },
+      {
+        id: 's2_up_down',
+        title: '站起換刃・壓低過彎（屈伸節奏）',
+        cue: '心裡默唸節奏：「一、二、三（在彎中慢慢往下蹲壓住鋼邊）→ 起！（出彎瞬間順著板子彈力微微站高釋放壓力、同時翻轉腳踝換刃）」。',
+        check: '換刃輕巧省力，不會有硬掰雪板的卡頓感，遠看滑行有明顯的波浪起伏韻律。',
+        pitfall: '站起來的時候往上猛跳離開雪面，或是還沒出彎就太早站直導致鋼邊脫落。'
+      },
+      {
+        id: 's2_round_turn',
+        title: '完整半圓弧控速（不靠推雪減速）',
+        cue: '坡度越陡，每一個彎的圓弧就要畫得越飽滿——出彎時讓板頭稍微帶回橫向甚至微朝上坡走完半圓，速度自然就會慢下來！',
+        check: '在中級壓雪道連續滑十個彎，全程不搓雪，但第一個彎跟第十個彎的速度一模一樣穩定。',
+        pitfall: '彎只畫了淺淺的「閃電型 Z 字」就急著換下一個彎，結果越滑越快最後只能急煞。'
+      },
+      {
+        id: 's2_vision',
+        title: '視線領航（永遠偷看下一個入彎點）',
+        cue: '眼睛不要盯著板頭前兩公尺的雪！入彎時頭就先轉向這個彎的出口，出彎前視線已經鎖定下一個彎要在哪裡切進去。',
+        check: '滑行路線寬窄對稱漂亮，而且能提早避開前方雪道的不平整或慢速雪友。',
+        pitfall: '低頭看自己的雪板有沒有立刃，一低頭脖子彎曲、脊椎跟著彎，重心立刻跑掉。'
+      }
+    ]
+  },
+  {
+    id: 'stage_3',
+    discipline: 'snowboard_jsba',
+    order: 3,
+    name: '第三階段：高立刃角度與軸心控制',
+    summary: '建立抗離心力的高角度傾倒，滑出刀割般的深邃雪溝',
+    skills: [
+      {
+        id: 's3_inclination',
+        title: '全身一體軸心內傾（像重機壓車）',
+        cue: '當速度夠快時，從腳踝、膝蓋、骨盆到肩膀連成一直線大膽往彎心傾倒！把離心力交給鋼邊支撐，不要上半身怕摔又偷偷挺直。',
+        check: '雪痕從淺細線變成「深約三到五公分的俐落雪溝」，過彎時能感受到強烈的離心力把你壓在板子上。',
+        pitfall: '速度太慢就硬往內倒！沒有速度支撐的硬倒只會直接側摔坐地。'
+      },
+      {
+        id: 's3_angulation',
+        title: '適度折腰反弓穩住硬雪抓地力',
+        cue: '遇到較硬的冰沙雪或陡坡時，下半身膝蓋與骨盆大角度往彎內壓，但上半身胸口微微保持水平穩定（像香蕉微彎），讓體重垂直往下釘進鋼邊！',
+        check: '即使在下午偏硬的壓雪道高角度過彎，鋼邊依然死死咬住雪面不會側滑刮冰。',
+        pitfall: '腳尖側折錯方向變成彎腰駝背！折腰是「側面腰部微摺保持肩膀水平」，不是往前鞠躬。'
+      },
+      {
+        id: 's3_hand_lead',
+        title: '後手引導與雙肩水平鎖定',
+        cue: '特別在腳跟側（後刃）入彎時，主動把後手往板頭斜前方的彎心延伸帶過去，像用後手去摸前腳膝蓋外側前方的空氣，瞬間封死開肩問題！',
+        check: '腳跟側大彎的咬地感變得跟腳尖側一樣穩固紮實，再也不會滑到一半板尾震動跳開。',
+        pitfall: '雙手亂揮平衡！手一亂揮肩膀就晃，肩膀一晃底下的鋼邊壓力就會忽大忽小。'
+      },
+      {
+        id: 's3_short_carve',
+        title: '中陡坡緊湊短刻滑彎',
+        cue: '上半身面朝山下保持穩定安靜，利用下半身像鐘擺一樣在身體左右兩側快速翻轉立刃，膝蓋主動吸收彎末回彈迅速切入下一刃。',
+        check: '在較窄雪道或二十度以上中陡坡，也能在三到四公尺寬的走廊內連續走刃不搓雪。',
+        pitfall: '上半身跟著短彎左右劇烈搖晃，導致換刃拍子永遠慢半拍。'
+      }
+    ]
+  },
+  {
+    id: 'stage_4',
+    discipline: 'snowboard_jsba',
+    order: 4,
+    name: '第四階段：日式低姿摸雪與板尾回彈',
+    summary: '展現貼地飛行的日式刻滑美學與出彎加速爆發力',
+    skills: [
+      {
+        id: 's4_toe_laydown',
+        title: '腳尖側（前刃）貼地單手／雙手摸雪',
+        cue: '先在寬緩坡（如栂池鐘鳴之丘）帶出中高速，提早換上前刃後，全身打直不彎腰、胸口朝向彎心雪面大膽放低，讓前手或雙手像輕撫水面一樣滑過雪面！',
+        check: '手掌摸雪的同時雪板依然畫出流暢圓弧，而且出彎還能靠板子回彈自己站起來繼續滑！',
+        pitfall: '為了摸雪而上半身硬往下趴！一趴下去膝蓋離開雪面、鋼邊角度反而變小，直接整個人撲街洗臉。'
+      },
+      {
+        id: 's4_heel_fold',
+        title: '腳跟側（後刃）順向摺疊低姿摸雪',
+        cue: '順向骨盆轉正後，膝蓋極致彎曲往胸口收攏摺疊，後手從前腳外側優雅輕觸雪面，視線堅定看向出彎方向不看手！',
+        check: '屁股雖然極貼近雪面但完全沒坐到雪上，全靠高立刃鋼邊與離心力撐住全身。',
+        pitfall: '屁股直接坐到雪面上拖行煞車，導致速度歸零站不起來。'
+      },
+      {
+        id: 's4_tail_load',
+        title: '前後重心流動與板尾加壓回彈',
+        cue: '入彎前腳六成咬進雪面 → 彎中雙腳五五重壓把雪板踩彎蓄力 → 出彎前重心順勢往後腳移動（前四後六），釋放板尾像彈簧一樣把你射進下一個彎！',
+        check: '出彎瞬間能明顯感受到一股「被板子往前推進加速」的爽快推背感！',
+        pitfall: '還沒入彎就重心放後腳，導致板頭根本咬不進雪面。'
+      },
+      {
+        id: 's4_uneven_snow',
+        title: '午後亂雪與軟雪包全地形走刃',
+        cue: '下午雪面凹凸不平時，膝蓋與腳踝放軟變成「汽車避震器」，不要死撐僵硬！遇到小雪包主動收腿吸收，凹處伸腿貼住雪面維持鋼邊接觸。',
+        check: '就算到了下午兩三點雪道不再平整，依然能優雅流暢地走刃不被小雪包彈飛。',
+        pitfall: '雙腿用力鎖死硬頂雪包，一下就被震到腳麻跳刃。'
+      }
+    ]
+  }
+];
+
+window.SkiApp.TROUBLESHOOTING_CARDS = [
+  {
+    id: 'ts_1',
+    symptom: '腳尖側（前刃）總是折腰噘屁股、膝蓋頂不出去？',
+    cause: '眼睛低頭看雪面或上半身害怕往坡下倒，導致骨盆往後縮。',
+    fixNextRun: '下一趟試試看：「抬頭挺胸看遠方樹梢，雙手背在後腰（像老先生散步），過前刃彎時想像用肚臍去頂手背往前推！」一做這個動作屁股立刻收進來，鋼邊瞬間死死咬住！'
+  },
+  {
+    id: 'ts_2',
+    symptom: '腳跟側（後刃）像坐馬桶、後腳超酸又一直跳刃震動？',
+    cause: '上半身側向開肩，且重心只往下坐而沒有建立順向壓板角度（也可能是固定器背板前傾太直）。',
+    fixNextRun: '下一趟試兩件事：① 入後刃彎時「把後手伸到前腳膝蓋斜前方」，強迫骨盆轉正；② 休息時把固定器背板前傾（背板後方的角度扣）往前多調一到兩格，小腿一靠就有立刃角度，大腿瞬間省力一半！'
+  },
+  {
+    id: 'ts_3',
+    symptom: '坡度一變陡就越滑越快，嚇到只能急搓雪煞車？',
+    cause: '換刃太晚（板頭朝山下才換），且每個彎只畫了一點點就急著換邊。',
+    fixNextRun: '下一趟強迫自己：「每個彎都要滑到板頭幾乎橫跨雪道、甚至微朝上坡減速後，才准換下一刃！」寧可把雪道滑寬、多留一秒把圓弧走完，速度就會乖乖聽話。'
+  },
+  {
+    id: 'ts_4',
+    symptom: '換刃瞬間板子總會先橫推滑一下，才咬住雪面？',
+    cause: '用後腳踢板尾去「轉」雪板，而不是耐心等新鋼邊自己帶你轉彎。',
+    fixNextRun: '下一趟換上新鋼邊的頭一秒鐘：「絕對禁止後腳出力推板！」只要翻轉腳踝立起鋼邊、輕壓前腳膝蓋，耐心等半秒讓雪板的弧度自己咬進雪裡轉彎。'
+  },
+  {
+    id: 'ts_5',
+    symptom: '想練低姿摸雪，結果每次手一伸出去就直接洗臉撲街？',
+    cause: '速度還不夠快沒有離心力，或是「彎腰用手去搆雪」導致重心脫離鋼邊。',
+    fixNextRun: '記住口訣：「不是你彎腰去摸雪，而是全身打直傾斜到雪面自己貼上來！」下一趟手先不要急著往下伸，專注把膝蓋與骨盆極致貼近雪面，等雪面離胸口不到三十公分再輕輕把手放出去。'
+  },
+  {
+    id: 'ts_6',
+    symptom: '早場麵條雪滑超順，下午雪道被滑爛就完全不會滑了？',
+    cause: '習慣在平整雪面把腿部關節鎖太緊，遇到下午鬆雪堆就被彈開。',
+    fixNextRun: '下午把站姿蹲得比早上更低更軟一點，立刃角度不用像早上那麼極限（收斂到六七成），把注意力放在「大腿像避震器一樣柔軟吸震」，提早在雪包頂端輕盈換刃。'
+  }
+];
+
+
+/**
+ * 每日目標打卡、固定器角度紀錄、雪板打蠟管家 ＆ 15～20 天長賽季追蹤管理員
+ * 內建手機安全儲存包裝器（即使在手機受限檔案預覽環境也不會因 localStorage 權限報錯崩潰）
+ */
+window.SkiApp = window.SkiApp || {};
+
+(function () {
+  const STORAGE_KEY = 'carving_ski_companion_state_v2';
+  const memoryFallbackStore = {};
+  let storageRestricted = false;
+
+  const SafeStorage = {
+    getItem(key) {
+      try {
+        return window.localStorage.getItem(key);
+      } catch (e) {
+        storageRestricted = true;
+        return Object.prototype.hasOwnProperty.call(memoryFallbackStore, key)
+          ? memoryFallbackStore[key]
+          : null;
+      }
+    },
+    setItem(key, val) {
+      try {
+        window.localStorage.setItem(key, val);
+      } catch (e) {
+        storageRestricted = true;
+        memoryFallbackStore[key] = String(val);
+      }
+    },
+    isRestricted() {
+      return storageRestricted;
+    }
+  };
+
+  window.SkiApp.SafeStorage = SafeStorage;
+
+  function getTodayDateStr() {
+    const d = new Date();
+    const yyyy = d.getFullYear();
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    const dd = String(d.getDate()).padStart(2, '0');
+    return `${yyyy}-${mm}-${dd}`;
+  }
+
+  function createDefaultState() {
+    return {
+      seasonTargetDays: 18,
+      transitFilter: 'all', // 'all' | 'direct_bus' | 'rail_transfer'
+      decisionMode: 'carving',
+      theme: 'dark',
+      skillProgress: {
+        s1_stance: 'practicing',
+        s1_toe_j: 'practicing'
+      },
+      setups: [
+        {
+          id: 'setup_default_1',
+          name: '微順向全山刻滑組',
+          frontAngle: '+21°',
+          rearAngle: '+6°',
+          stanceWidth: '52 公分',
+          forwardLean: '前 2 格／後 2 格',
+          note: '兼顧早場壓雪走刃與下午不平整地形靈活度'
+        },
+        {
+          id: 'setup_default_2',
+          name: '日式純順向高立刃組',
+          frontAngle: '+27°',
+          rearAngle: '+12°',
+          stanceWidth: '50 公分',
+          forwardLean: '前 2 格／後 3 格',
+          note: '骨盆極好轉向板頭，適合寬廣壓雪道大角度立刃與摸雪'
+        }
+      ],
+      activeSetupId: 'setup_default_1',
+      waxTracker: {
+        lastWaxDate: getTodayDateStr(),
+        daysSinceWax: 0,
+        cycleTargetDays: 4,
+        lastWaxLabel: '低溫藍蠟（長野主力蠟）'
+      },
+      todayGoal: {
+        date: getTodayDateStr(),
+        resortId: 'togari',
+        resortName: '戶狩溫泉滑雪場',
+        focusSkillIds: ['s1_stance', 's2_early_edge'],
+        targetRuns: 10,
+        completedRuns: 0,
+        fatigue: 'fresh',
+        snowFeel: '極品麵條雪',
+        note: ''
+      },
+      logs: []
+    };
+  }
+
+  let state = loadState();
+
+  function loadState() {
+    try {
+      const raw = SafeStorage.getItem(STORAGE_KEY) || SafeStorage.getItem('carving_ski_companion_state_v1');
+      if (!raw) return createDefaultState();
+      const parsed = JSON.parse(raw);
+      const def = createDefaultState();
+      const merged = {
+        ...def,
+        ...parsed,
+        waxTracker: {
+          ...def.waxTracker,
+          ...(parsed.waxTracker || {})
+        },
+        todayGoal: {
+          ...def.todayGoal,
+          ...(parsed.todayGoal || {})
+        }
+      };
+      const today = getTodayDateStr();
+      if (merged.todayGoal.date !== today) {
+        merged.todayGoal.date = today;
+        merged.todayGoal.completedRuns = 0;
+        merged.todayGoal.note = '';
+      }
+      return merged;
+    } catch (e) {
+      return createDefaultState();
+    }
+  }
+
+  function saveState() {
+    SafeStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }
+
+  function getState() {
+    return state;
+  }
+
+  function updatePreferences(patch) {
+    state = { ...state, ...patch };
+    saveState();
+    return state;
+  }
+
+  // ==================== 全球自訂收藏雪場 ====================
+  function addCustomResort(loc) {
+    const exists = state.customResorts.some((r) => r.id === loc.id);
+    if (exists) return false;
+    const searchQuery = encodeURIComponent(`${loc.name} ski live cam`);
+    const newResort = {
+      id: loc.id,
+      hub: 'favorites',
+      isCustom: true,
+      name: `${loc.name}（${loc.country}）`,
+      regionLabel: `${loc.country}${loc.admin1 ? '・' + loc.admin1 : ''}`,
+      direction: '全球自訂收藏',
+      lat: loc.lat,
+      lon: loc.lon,
+      elevationTop: (loc.elevation || 800) + 600,
+      elevationBase: loc.elevation || 800,
+      carvingRating: 4.5,
+      powderRating: 4.5,
+      windResistance: 4.0,
+      liveCamUrl: `https://www.youtube.com/results?search_query=${searchQuery}`,
+      liftStatusUrl: `https://www.google.com/search?q=${encodeURIComponent(loc.name + ' ski lift status')}`,
+      carvingHighlight: '你自訂收藏的全球雪場，已自動串接山頂與山麓雙海拔即時降雪、風速與刻滑適滑度評估。',
+      bestTrails: ['建議早晨優先挑選中級寬幅壓雪主道熱身找雪感'],
+      windNote: '出發前請留意上方即時陣風數據與當地纜車營運公告。',
+      transitFromBase: {
+        hubName: '目前位置／當地住宿',
+        method: '點擊下方地圖導航按鈕查看當地大眾運輸或自駕路線',
+        boardingSpot: '依當地交通路線規劃',
+        firstDepartureTip: '建議於雪場開門前 15 分鐘抵達纜車站搶第一趟壓雪',
+        durationMin: null,
+        morningSchedule: [],
+        scheduleNote: ''
+      }
+    };
+    state.customResorts.unshift(newResort);
+    saveState();
+    return newResort;
+  }
+
+  function removeCustomResort(resortId) {
+    state.customResorts = state.customResorts.filter((r) => r.id !== resortId);
+    saveState();
+  }
+
+  // ==================== 技能樹狀態切換 ====================
+  function cycleSkillStatus(skillId) {
+    const order = ['none', 'practicing', 'mastered'];
+    const current = state.skillProgress[skillId] || 'none';
+    const next = order[(order.indexOf(current) + 1) % order.length];
+    state.skillProgress[skillId] = next;
+    saveState();
+    return next;
+  }
+
+  // ==================== 今日目標與纜車趟數打卡 ====================
+  function updateTodayGoal(patch) {
+    state.todayGoal = {
+      ...state.todayGoal,
+      ...patch
+    };
+    saveState();
+    return state.todayGoal;
+  }
+
+  function toggleFocusSkill(skillId) {
+    const list = [...(state.todayGoal.focusSkillIds || [])];
+    const idx = list.indexOf(skillId);
+    if (idx >= 0) {
+      list.splice(idx, 1);
+    } else {
+      if (list.length >= 3) list.shift();
+      list.push(skillId);
+    }
+    state.todayGoal.focusSkillIds = list;
+    saveState();
+    return list;
+  }
+
+  function adjustRuns(delta) {
+    const next = Math.max(0, (state.todayGoal.completedRuns || 0) + delta);
+    state.todayGoal.completedRuns = next;
+    saveState();
+    return next;
+  }
+
+  // ==================== 固定器角度設定管理 ====================
+  function addOrUpdateSetup(setupData) {
+    if (setupData.id) {
+      const idx = state.setups.findIndex((s) => s.id === setupData.id);
+      if (idx >= 0) state.setups[idx] = { ...state.setups[idx], ...setupData };
+    } else {
+      const newSetup = { ...setupData, id: 'setup_' + Date.now() };
+      state.setups.push(newSetup);
+      state.activeSetupId = newSetup.id;
+    }
+    saveState();
+  }
+
+  function deleteSetup(setupId) {
+    if (state.setups.length <= 1) return false;
+    state.setups = state.setups.filter((s) => s.id !== setupId);
+    if (state.activeSetupId === setupId) state.activeSetupId = state.setups[0].id;
+    saveState();
+    return true;
+  }
+
+  function setActiveSetup(setupId) {
+    state.activeSetupId = setupId;
+    saveState();
+  }
+
+  function getActiveSetup() {
+    return state.setups.find((s) => s.id === state.activeSetupId) || state.setups[0];
+  }
+
+  // ==================== 雪板打蠟週期與溫度色蠟管家 ====================
+  function getWaxRecommendation(weather) {
+    // 以目標雪場山腰或最低溫度判斷隔日適用色蠟
+    const refTemp = weather
+      ? Math.round(((weather.temp != null ? weather.temp : -5) + (weather.tempMin != null ? weather.tempMin : -7)) / 2)
+      : -6;
+
+    let waxName = '低溫藍蠟（長野乾雪主力）';
+    let badgeColor = '#38bdf8';
+    let detail = '適合 -10°C 至 -3°C 乾冷緊實壓雪道，滑行加速快且耐磨度高，是長野嚴冬最泛用的主力刻滑蠟。';
+
+    if (refTemp < -10) {
+      waxName = '極低溫綠蠟（或硬質藍蠟）';
+      badgeColor = '#10b981';
+      detail = `預估雪道低溫達 ${refTemp}°C，極寒乾雪結晶尖銳摩擦力大，建議上硬質綠蠟減少乾澀卡板感。`;
+    } else if (refTemp > -3 && refTemp <= 1) {
+      waxName = '中溫紫蠟（全溫域萬用蠟）';
+      badgeColor = '#a78bfa';
+      detail = `預估溫度約 ${refTemp}°C，早晚偏冷、中午微軟，使用中溫紫蠟可兼顧全天滑順度。`;
+    } else if (refTemp > 1) {
+      waxName = '高溫紅蠟／黃蠟（防濕雪吸板）';
+      badgeColor = '#fb7185';
+      detail = `預估溫度偏暖（約 ${refTemp}°C），雪中水氣高容易產生真空吸板減速，建議補高排水紅／黃蠟。`;
+    }
+
+    const w = state.waxTracker || { daysSinceWax: 0, cycleTargetDays: 4, lastWaxDate: getTodayDateStr() };
+    const needWaxNow = w.daysSinceWax >= (w.cycleTargetDays || 4);
+
+    return {
+      refTemp,
+      waxName,
+      badgeColor,
+      detail,
+      daysSinceWax: w.daysSinceWax || 0,
+      cycleTargetDays: w.cycleTargetDays || 4,
+      lastWaxDate: w.lastWaxDate || '尚未紀錄',
+      lastWaxLabel: w.lastWaxLabel || '低溫藍蠟',
+      needWaxNow
+    };
+  }
+
+  function recordFreshWax(waxLabel) {
+    state.waxTracker = {
+      ...state.waxTracker,
+      lastWaxDate: getTodayDateStr(),
+      daysSinceWax: 0,
+      lastWaxLabel: waxLabel || state.waxTracker.lastWaxLabel || '低溫藍蠟'
+    };
+    saveState();
+    return state.waxTracker;
+  }
+
+  function adjustWaxDays(delta) {
+    const cur = state.waxTracker.daysSinceWax || 0;
+    state.waxTracker.daysSinceWax = Math.max(0, cur + delta);
+    saveState();
+    return state.waxTracker.daysSinceWax;
+  }
+
+  // ==================== 儲存當日滑行日誌 ====================
+  function saveTodayToLogs() {
+    const g = state.todayGoal;
+    const activeSetup = getActiveSetup();
+    const allSkills = getAllSkillsMap();
+    const focusTitles = (g.focusSkillIds || []).map((id) => (allSkills[id] ? allSkills[id].title : id));
+
+    const entry = {
+      id: 'log_' + g.date,
+      date: g.date,
+      resortId: g.resortId,
+      resortName: g.resortName || '自選雪場',
+      focusSkillIds: [...(g.focusSkillIds || [])],
+      focusTitles,
+      completedRuns: g.completedRuns || 0,
+      targetRuns: g.targetRuns || 10,
+      fatigue: g.fatigue || 'fresh',
+      snowFeel: g.snowFeel || '極品麵條雪',
+      note: (g.note || '').trim(),
+      setupSnapshot: activeSetup
+        ? `${activeSetup.name}（前 ${activeSetup.frontAngle}／後 ${activeSetup.rearAngle}・站距 ${activeSetup.stanceWidth}）`
+        : '預設角度',
+      savedAt: new Date().toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' })
+    };
+
+    const existingIdx = state.logs.findIndex((l) => l.date === g.date);
+    if (existingIdx >= 0) {
+      state.logs[existingIdx] = entry;
+    } else {
+      state.logs.unshift(entry);
+      state.logs.sort((a, b) => (a.date < b.date ? 1 : -1));
+      // 新增全新一天滑行紀錄時，自動幫板底磨耗天數 +1
+      state.waxTracker.daysSinceWax = (state.waxTracker.daysSinceWax || 0) + 1;
+    }
+    saveState();
+    return entry;
+  }
+
+  function deleteLog(logId) {
+    state.logs = state.logs.filter((l) => l.id !== logId);
+    saveState();
+  }
+
+  function getAllSkillsMap() {
+    const map = {};
+    (window.SkiApp.CARVING_STAGES || []).forEach((st) => {
+      st.skills.forEach((sk) => {
+        map[sk.id] = sk;
+      });
+    });
+    return map;
+  }
+
+  function getSeasonStats() {
+    const logs = state.logs || [];
+    const daysSkied = logs.length;
+    const totalRuns = logs.reduce((sum, l) => sum + (Number(l.completedRuns) || 0), 0);
+    const uniqueResorts = new Set(logs.map((l) => l.resortName)).size;
+
+    const allSkills = Object.keys(getAllSkillsMap());
+    let masteredCount = 0;
+    let practicingCount = 0;
+    allSkills.forEach((id) => {
+      const st = state.skillProgress[id];
+      if (st === 'mastered') masteredCount++;
+      else if (st === 'practicing') practicingCount++;
+    });
+
+    const recentFatigueHigh =
+      state.todayGoal.fatigue === 'heavy' ||
+      (logs.length >= 2 && logs[0].fatigue === 'heavy' && logs[1].fatigue === 'heavy');
+
+    return {
+      daysSkied,
+      seasonTargetDays: state.seasonTargetDays || 18,
+      totalRuns,
+      uniqueResorts,
+      totalSkills: allSkills.length,
+      masteredCount,
+      practicingCount,
+      recentFatigueHigh
+    };
+  }
+
+  function exportBackupJson() {
+    const payload = {
+      appName: '刻滑雪伴進度備份檔',
+      exportedAt: new Date().toISOString(),
+      state
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `滑雪刻滑進度備份_${getTodayDateStr()}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  function importBackupJson(jsonText) {
+    const parsed = JSON.parse(jsonText);
+    const importedState = parsed.state || parsed;
+    if (!importedState || typeof importedState !== 'object') {
+      throw new Error('備份檔案格式不正確');
+    }
+    const def = createDefaultState();
+    state = {
+      ...def,
+      ...importedState,
+      waxTracker: {
+        ...def.waxTracker,
+        ...(importedState.waxTracker || {})
+      },
+      todayGoal: {
+        ...def.todayGoal,
+        ...(importedState.todayGoal || {})
+      }
+    };
+    saveState();
+    return state;
+  }
+
+  window.SkiApp.Tracker = {
+    getState,
+    updatePreferences,
+    addCustomResort,
+    removeCustomResort,
+    cycleSkillStatus,
+    updateTodayGoal,
+    toggleFocusSkill,
+    adjustRuns,
+    addOrUpdateSetup,
+    deleteSetup,
+    setActiveSetup,
+    getActiveSetup,
+    getWaxRecommendation,
+    recordFreshWax,
+    adjustWaxDays,
+    saveTodayToLogs,
+    deleteLog,
+    getAllSkillsMap,
+    getSeasonStats,
+    exportBackupJson,
+    importBackupJson,
+    getTodayDateStr
+  };
+})();
+
+
+/**
+ * 多雪場即時氣象引擎（升級版）
+ * 1. 日本區域自動對應日本氣象廳高解析度網格（JMA 5km 高精準地形資料）
+ * 2. 一次同步查詢「山頂海拔 vs 山麓海拔」雙點溫差，精準預警「山頂乾雪／山腳濕雨」
+ * 3. 內建長野站等基地「早班車發車即時倒數計時」計算器
+ */
+window.SkiApp = window.SkiApp || {};
+
+(function () {
+  const CACHE_KEY = 'ski_companion_weather_cache_v2';
+  const CACHE_TTL_MS = 15 * 60 * 1000;
+
+  const WMO_MAP = {
+    0: { text: '晴朗無雲', icon: '☀️', light: 'high' },
+    1: { text: '大致晴朗', icon: '🌤️', light: 'high' },
+    2: { text: '晴時多雲', icon: '⛅', light: 'high' },
+    3: { text: '陰天（留意平光）', icon: '☁️', light: 'medium' },
+    45: { text: '濃霧視線差', icon: '🌫️', light: 'flat_light' },
+    48: { text: '霧淞濃霧', icon: '🌫️', light: 'flat_light' },
+    51: { text: '毛毛細雨', icon: '🌦️', light: 'flat_light' },
+    53: { text: '濕冷細雨', icon: '🌧️', light: 'flat_light' },
+    55: { text: '持續細雨', icon: '🌧️', light: 'flat_light' },
+    56: { text: '凍雨結冰', icon: '🌧️', light: 'flat_light' },
+    57: { text: '強凍雨', icon: '🌧️', light: 'flat_light' },
+    61: { text: '小雨（雪質偏濕）', icon: '🌧️', light: 'flat_light' },
+    63: { text: '中雨（雪質濕黏）', icon: '🌧️', light: 'flat_light' },
+    65: { text: '大雨警報', icon: '🌧️', light: 'flat_light' },
+    66: { text: '冰雨', icon: '🌧️', light: 'flat_light' },
+    67: { text: '強冰雨', icon: '🌧️', light: 'flat_light' },
+    71: { text: '小雪飄落', icon: '🌨️', light: 'medium' },
+    73: { text: '穩定中雪', icon: '❄️', light: 'flat_light' },
+    75: { text: '大雪紛飛', icon: '❄️', light: 'flat_light' },
+    77: { text: '細雪粒', icon: '🌨️', light: 'medium' },
+    80: { text: '陣雨', icon: '🌦️', light: 'flat_light' },
+    81: { text: '較強陣雨', icon: '🌧️', light: 'flat_light' },
+    82: { text: '強陣雨', icon: '🌧️', light: 'flat_light' },
+    85: { text: '陣雪', icon: '🌨️', light: 'medium' },
+    86: { text: '強陣雪（粉雪補充）', icon: '❄️', light: 'flat_light' },
+    95: { text: '雷雪暴', icon: '⛈️', light: 'flat_light' },
+    96: { text: '雷雨雪伴冰雹', icon: '⛈️', light: 'flat_light' },
+    99: { text: '強烈暴風雪', icon: '⛈️', light: 'flat_light' }
+  };
+
+  function getWeatherMeta(code) {
+    return WMO_MAP[code] || { text: '多雲時陰', icon: '⛅', light: 'medium' };
+  }
+
+  function degToChineseWind(deg) {
+    if (deg === undefined || deg === null || isNaN(deg)) return '微風';
+    const dirs = ['北風', '東北風', '東風', '東南風', '南風', '西南風', '西風', '西北風'];
+    const idx = Math.round((((deg % 360) + 360) % 360) / 45) % 8;
+    return dirs[idx];
+  }
+
+  function haversineKm(lat1, lon1, lat2, lon2) {
+    const toRad = (d) => (d * Math.PI) / 180;
+    const R = 6371;
+    const dLat = toRad(lat2 - lat1);
+    const dLon = toRad(lon2 - lon1);
+    const a =
+      Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+  }
+
+  function isJapanCoordinate(lat, lon) {
+    return lat >= 24 && lat <= 46 && lon >= 123 && lon <= 146;
+  }
+
+  function loadCache() {
+    try {
+      const storage = window.SkiApp.SafeStorage;
+      const raw = storage ? storage.getItem(CACHE_KEY) : null;
+      return raw ? JSON.parse(raw) : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function saveCache(cacheObj) {
+    try {
+      const storage = window.SkiApp.SafeStorage;
+      if (storage) storage.setItem(CACHE_KEY, JSON.stringify(cacheObj));
+    } catch (e) {
+      // 忽略快取寫入失敗
+    }
+  }
+
+  /**
+   * 計算早班車發車倒數或明日首班車提示
+   */
+  function getMorningScheduleStatus(resort) {
+    const times = resort.transitFromBase && Array.isArray(resort.transitFromBase.morningSchedule)
+      ? resort.transitFromBase.morningSchedule
+      : [];
+    if (times.length === 0) return null;
+
+    const now = new Date();
+    const curMinutes = now.getHours() * 60 + now.getMinutes();
+
+    for (let i = 0; i < times.length; i++) {
+      const parts = times[i].split(':');
+      const depMin = Number(parts[0]) * 60 + Number(parts[1]);
+      const diff = depMin - curMinutes;
+      // 清晨 04:00 起至發車前顯示即時倒數
+      if (diff >= 0 && curMinutes >= 240) {
+        const hrs = Math.floor(diff / 60);
+        const mins = diff % 60;
+        const timeText = hrs > 0 ? `${hrs} 小時 ${mins} 分` : `${mins} 分鐘`;
+        return {
+          isLiveCountdown: true,
+          nextTime: times[i],
+          badgeText: `⏱️ 下一班早班車 ${times[i]} 發車（剩 ${timeText}）`,
+          allTimesText: times.join(' ／ ')
+        };
+      }
+    }
+
+    // 若已過今日早班車時段（下午／晚上規劃隔天行程），貼心顯示明日早鳥首班車
+    return {
+      isLiveCountdown: false,
+      nextTime: times[0],
+      badgeText: `🌅 明日早鳥首班 ${times[0]} 發車（共 ${times.length} 班早班車）`,
+      allTimesText: times.join(' ／ ')
+    };
+  }
+
+  /**
+   * 評估今日「刻滑適滑度」與「追粉推薦度」＋上下山溫差警示
+   */
+  function evaluateSkiConditions(resort, parsed) {
+    const temp = parsed.temp;
+    const tempTop = parsed.tempTop;
+    const tempBase = parsed.tempBase;
+    const wind = parsed.windSpeed;
+    const gust = parsed.windGust;
+    const todaySnow = parsed.todaySnowCm;
+    const meta = parsed.weatherMeta;
+    const windRes = resort.windResistance || 3.8;
+    const baseCarve = (resort.carvingRating || 4.2) * 10;
+    const basePowder = (resort.powderRating || 4.0) * 8;
+
+    const effectiveGust = gust - (windRes - 3.5) * 6;
+    let liftRisk = { level: 'low', label: '微風穩定・纜車正常' };
+    if (effectiveGust >= 46 || wind >= 32) {
+      liftRisk = { level: 'high', label: '強風警戒・山頂纜車易停駛' };
+    } else if (effectiveGust >= 32 || wind >= 22) {
+      liftRisk = { level: 'medium', label: '陣風偏強・留意高處減速' };
+    }
+
+    // 上下海拔溫差雪質警示
+    let elevationWarning = '';
+    if (tempBase >= 1.5 && tempTop <= -0.5) {
+      elevationWarning = `山頂乾雪（${tempTop}°C）但山腳偏暖微濕（${tempBase}°C），建議集中搭中上部纜車滑行！`;
+    } else if (tempBase > 3) {
+      elevationWarning = `全山氣溫偏高（山腳 ${tempBase}°C），午後雪道易變思樂冰，務必把握早場黃金三小時！`;
+    } else if (tempTop <= -13) {
+      elevationWarning = `山頂極寒（${tempTop}°C），雪質極硬脆咬刃，但搭山頂纜車務必做好臉部防凍保護！`;
+    }
+
+    let snowQualityLabel = '緊實好咬刃壓雪';
+    if (todaySnow >= 18 && temp <= -2) {
+      snowQualityLabel = '深厚乾粉雪覆蓋';
+    } else if (todaySnow >= 8 && temp <= 0) {
+      snowQualityLabel = '表層新雪＋底層壓雪';
+    } else if (temp > 2.5) {
+      snowQualityLabel = '偏軟微濕思樂冰';
+    } else if (temp >= -11 && temp <= -1.5) {
+      snowQualityLabel = '極品乾冷緊實麵條雪';
+    } else if (temp < -14) {
+      snowQualityLabel = '極寒硬脆雪面';
+    }
+
+    // 刻滑優先評分
+    let carveScore = baseCarve;
+    if (temp >= -12 && temp <= -1.5) carveScore += 22;
+    else if (temp > -1.5 && temp <= 1.5) carveScore += 14;
+    else if (temp < -12) carveScore += 15;
+    else carveScore += 3;
+
+    if (meta.light === 'high') carveScore += 18;
+    else if (meta.light === 'medium') carveScore += 10;
+    else carveScore -= 8;
+
+    if (todaySnow <= 5) carveScore += 10;
+    else if (todaySnow <= 14) carveScore += 4;
+    else carveScore -= 10;
+
+    if (liftRisk.level === 'high') carveScore -= 24;
+    else if (liftRisk.level === 'medium') carveScore -= 8;
+
+    carveScore = Math.max(20, Math.min(99, Math.round(carveScore)));
+    const carvingStars = carveScore >= 86 ? 5 : carveScore >= 74 ? 4 : carveScore >= 60 ? 3 : carveScore >= 45 ? 2 : 1;
+
+    let carvingVerdict = '';
+    if (liftRisk.level === 'high') {
+      carvingVerdict = '今日陣風強勁，山頂纜車停駛風險高，建議優先選擇林間或下部抗風雪場。';
+    } else if (carveScore >= 85) {
+      carvingVerdict = '黃金刻滑日！能見度佳且雪質緊實咬刃，極適合早鳥搶第一趟麵條雪練高立刃與摸雪！';
+    } else if (todaySnow >= 15) {
+      carvingVerdict = '今日新雪豐沛雪面偏軟，高速立刃易陷雪，建議放柔膝蓋練居中重心或直接切換追粉！';
+    } else if (meta.light === 'flat_light') {
+      carvingVerdict = '視線偏平光較難看清雪面起伏，建議選林間雪道增加視覺對比，並放慢換刃節奏。';
+    } else if (temp > 2) {
+      carvingVerdict = '氣溫偏暖午後雪質易變軟黏，強烈建議把握早上八點半至十一點前的緊實壓雪時段！';
+    } else {
+      carvingVerdict = '雪況穩定適中，適合在寬緩中斜坡專心打磨順向站姿與提早換刃節奏。';
+    }
+
+    // 追粉優先評分
+    let powderScore = basePowder;
+    if (todaySnow >= 25) powderScore += 45;
+    else if (todaySnow >= 15) powderScore += 35;
+    else if (todaySnow >= 7) powderScore += 22;
+    else if (todaySnow >= 2) powderScore += 10;
+    else powderScore += 2;
+
+    if (temp <= -4) powderScore += 15;
+    else if (temp <= 0) powderScore += 8;
+    else powderScore -= 12;
+
+    if (liftRisk.level === 'high') powderScore -= 22;
+    else if (liftRisk.level === 'medium') powderScore -= 6;
+
+    powderScore = Math.max(15, Math.min(99, Math.round(powderScore)));
+    const powderStars = powderScore >= 85 ? 5 : powderScore >= 70 ? 4 : powderScore >= 55 ? 3 : powderScore >= 40 ? 2 : 1;
+
+    let powderVerdict = '';
+    if (todaySnow >= 15 && liftRisk.level !== 'high') {
+      powderVerdict = `粉雪警報！預估降雪達 ${todaySnow} 公分且氣溫夠低，早班車直衝未壓雪區享受漂浮感！`;
+    } else if (todaySnow >= 15 && liftRisk.level === 'high') {
+      powderVerdict = '雖然大降雪但風勢強勁，建議改衝森林遮蔽佳、下部纜車穩定的粉雪場。';
+    } else if (todaySnow >= 5) {
+      powderVerdict = '有適量新雪補充，早場雪道邊緣與樹林旁仍有鬆軟新雪可玩，滑完再回主道練刻滑。';
+    } else {
+      powderVerdict = '今日無明顯新降雪，正是把壓雪車整好的平整雪道拿來專心練日式刻滑的好日子！';
+    }
+
+    return {
+      carvingScore: carveScore,
+      carvingStars,
+      carvingVerdict,
+      powderScore,
+      powderStars,
+      powderVerdict,
+      liftRisk,
+      snowQualityLabel,
+      elevationWarning
+    };
+  }
+
+  /**
+   * 查詢單一雪場雙海拔氣象（山頂＋山腰＋山麓溫差，日本自動套用 JMA 高解析網格）
+   */
+  async function fetchResortWeather(resort, forceRefresh = false) {
+    const cache = loadCache();
+    const cacheEntry = cache[resort.id];
+    const now = Date.now();
+
+    if (!forceRefresh && cacheEntry && now - cacheEntry.timestamp < CACHE_TTL_MS) {
+      return { ...cacheEntry.data, fromCache: true };
+    }
+
+    const topElev = resort.elevationTop || 1500;
+    const baseElev = resort.elevationBase || 800;
+    const midElev = Math.round((topElev + baseElev) / 2);
+    const inJapan = isJapanCoordinate(resort.lat, resort.lon);
+
+    // 一次批次查詢「山腰主力區、山頂、山麓」三點海拔數據（Open-Meteo 單一請求多海拔支援）
+    const params = new URLSearchParams({
+      latitude: `${resort.lat},${resort.lat},${resort.lat}`,
+      longitude: `${resort.lon},${resort.lon},${resort.lon}`,
+      elevation: `${midElev},${topElev},${baseElev}`,
+      current: 'temperature_2m,apparent_temperature,weather_code,cloud_cover,wind_speed_10m,wind_direction_10m,wind_gusts_10m,snowfall',
+      hourly: 'snow_depth,freezing_level_height',
+      daily: 'weather_code,temperature_2m_max,temperature_2m_min,snowfall_sum,wind_speed_10m_max,wind_gusts_10m_max',
+      timezone: 'auto',
+      forecast_days: '3',
+      models: 'best_match' // 日本境內自動融合日本氣象廳 JMA MSM 5km 高解析度網格且保留積雪深度
+    });
+
+    try {
+      const resp = await fetch(`https://api.open-meteo.com/v1/forecast?${params.toString()}`);
+      if (!resp.ok) throw new Error('氣象連線異常');
+      const rawJson = await resp.json();
+
+      const midJson = Array.isArray(rawJson) ? rawJson[0] : rawJson;
+      const topJson = Array.isArray(rawJson) && rawJson[1] ? rawJson[1] : null;
+      const baseJson = Array.isArray(rawJson) && rawJson[2] ? rawJson[2] : null;
+
+      const cur = midJson.current || {};
+      const daily = midJson.daily || {};
+      const hourly = midJson.hourly || {};
+
+      const midTemp = cur.temperature_2m != null ? Math.round(cur.temperature_2m * 10) / 10 : -4;
+      // 若多海拔回傳成功則取真實高空值，否則以標準濕絕熱遞減率 (每百公尺 0.6°C) 推算
+      const tempTop =
+        topJson && topJson.current && topJson.current.temperature_2m != null
+          ? Math.round(topJson.current.temperature_2m * 10) / 10
+          : Math.round((midTemp - ((topElev - midElev) / 100) * 0.6) * 10) / 10;
+      const tempBase =
+        baseJson && baseJson.current && baseJson.current.temperature_2m != null
+          ? Math.round(baseJson.current.temperature_2m * 10) / 10
+          : Math.round((midTemp + ((midElev - baseElev) / 100) * 0.6) * 10) / 10;
+
+      // 取山頂陣風作為纜車風險參考更貼近真實高山體感
+      const topWindGust =
+        topJson && topJson.current && topJson.current.wind_gusts_10m != null
+          ? Math.round(topJson.current.wind_gusts_10m)
+          : cur.wind_gusts_10m != null
+          ? Math.round(cur.wind_gusts_10m)
+          : 18;
+
+      const snowDepthMeters = Array.isArray(hourly.snow_depth)
+        ? hourly.snow_depth[12] || hourly.snow_depth[0] || 0
+        : 0;
+      const freezingLevel = Array.isArray(hourly.freezing_level_height)
+        ? Math.round(hourly.freezing_level_height[12] || hourly.freezing_level_height[0] || 0)
+        : null;
+
+      const todaySnowCm =
+        daily.snowfall_sum && daily.snowfall_sum[0] != null
+          ? Math.round(daily.snowfall_sum[0] * 10) / 10
+          : 0;
+      const next3DaysSnowCm = Array.isArray(daily.snowfall_sum)
+        ? Math.round(daily.snowfall_sum.slice(0, 3).reduce((a, b) => a + (b || 0), 0) * 10) / 10
+        : 0;
+
+      const weatherCode =
+        cur.weather_code != null ? cur.weather_code : daily.weather_code ? daily.weather_code[0] : 2;
+      const weatherMeta = getWeatherMeta(weatherCode);
+
+      const parsed = {
+        temp: midTemp,
+        tempTop,
+        tempBase,
+        feelsLike: cur.apparent_temperature != null ? Math.round(cur.apparent_temperature * 10) / 10 : -7,
+        tempMax: daily.temperature_2m_max ? Math.round(daily.temperature_2m_max[0]) : 0,
+        tempMin: daily.temperature_2m_min ? Math.round(daily.temperature_2m_min[0]) : -7,
+        windSpeed: cur.wind_speed_10m != null ? Math.round(cur.wind_speed_10m) : 10,
+        windGust: topWindGust,
+        windDirText: degToChineseWind(cur.wind_direction_10m),
+        weatherCode,
+        weatherMeta,
+        todaySnowCm,
+        next3DaysSnowCm,
+        snowDepthCm: Math.round((snowDepthMeters || 0) * 100),
+        freezingLevel,
+        queriedElevation: midElev,
+        modelLabel: inJapan ? '日本氣象廳高解析網格' : '全球高空地形氣象網格',
+        forecastDays: [0, 1, 2].map((i) => ({
+          date: daily.time ? daily.time[i] : '',
+          icon: getWeatherMeta(daily.weather_code ? daily.weather_code[i] : 2).icon,
+          text: getWeatherMeta(daily.weather_code ? daily.weather_code[i] : 2).text,
+          max: daily.temperature_2m_max ? Math.round(daily.temperature_2m_max[i]) : 0,
+          min: daily.temperature_2m_min ? Math.round(daily.temperature_2m_min[i]) : -5,
+          snowCm: daily.snowfall_sum ? Math.round((daily.snowfall_sum[i] || 0) * 10) / 10 : 0
+        })),
+        updatedAt: new Date().toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' }),
+        isOfflineFallback: false
+      };
+
+      const evaluation = evaluateSkiConditions(resort, parsed);
+      const finalData = { ...parsed, ...evaluation };
+
+      const latestCache = loadCache();
+      latestCache[resort.id] = { timestamp: now, data: finalData };
+      saveCache(latestCache);
+
+      return finalData;
+    } catch (err) {
+      if (cacheEntry && cacheEntry.data) {
+        return { ...cacheEntry.data, isOfflineFallback: true };
+      }
+      const fallbackParsed = {
+        temp: -5,
+        tempTop: -7.5,
+        tempBase: -2.5,
+        feelsLike: -8,
+        tempMax: -2,
+        tempMin: -8,
+        windSpeed: 11,
+        windGust: 19,
+        windDirText: '西北風',
+        weatherCode: 1,
+        weatherMeta: getWeatherMeta(1),
+        todaySnowCm: 0,
+        next3DaysSnowCm: 0,
+        snowDepthCm: 130,
+        freezingLevel: 850,
+        queriedElevation: midElev,
+        modelLabel: inJapan ? '日本氣象廳高解析網格（離線預設）' : '全球地形網格（離線預設）',
+        forecastDays: [],
+        updatedAt: '離線模式',
+        isOfflineFallback: true
+      };
+      return { ...fallbackParsed, ...evaluateSkiConditions(resort, fallbackParsed) };
+    }
+  }
+
+  async function fetchBatchResortsWeather(resorts, forceRefresh = false) {
+    return Promise.all(
+      resorts.map(async (resort) => {
+        const weather = await fetchResortWeather(resort, forceRefresh);
+        return { resort, weather };
+      })
+    );
+  }
+
+  async function searchGlobalLocations(query) {
+    const trimmed = (query || '').trim();
+    if (!trimmed) return [];
+    const params = new URLSearchParams({
+      name: trimmed,
+      count: '8',
+      language: 'zh',
+      format: 'json'
+    });
+    const resp = await fetch(`https://geocoding-api.open-meteo.com/v1/search?${params.toString()}`);
+    if (!resp.ok) throw new Error('搜尋連線失敗');
+    const json = await resp.json();
+    if (!Array.isArray(json.results)) return [];
+    return json.results.map((item) => ({
+      id: `custom_${item.id}`,
+      name: item.name,
+      country: item.country || '全球地區',
+      admin1: item.admin1 || '',
+      lat: item.latitude,
+      lon: item.longitude,
+      elevation: item.elevation ? Math.round(item.elevation) : 800
+    }));
+  }
+
+  window.SkiApp.Weather = {
+    fetchResortWeather,
+    fetchBatchResortsWeather,
+    searchGlobalLocations,
+    getMorningScheduleStatus,
+    haversineKm,
+    getWeatherMeta
+  };
+})();
+
+
+/**
+ * 纜車慢動作影片檢視器 ＆ 雪面水平線／身體立刃傾角量角器
+ * 100% 純本地離線運作（不需上傳網路，在山區纜車沒訊號也能直接載入手機相簿影片逐格檢視）
+ */
+window.SkiApp = window.SkiApp || {};
+
+(function () {
+  let currentVideoUrl = null;
+  let overlayEnabled = true;
+  let slopeAngleDeg = 0;   // 雪坡基準線角度 (-35 ~ +35)
+  let bodyLeanDeg = 38;    // 身體相對於垂直線傾倒角 (-80 ~ +80)
+  let anchorNorm = { x: 0.5, y: 0.76 }; // 鋼邊支點中心（預設畫面中下方雪板位置）
+  let isDraggingAnchor = false;
+
+  function getCarvingAngleStats() {
+    // 計算身體軸心相對於雪坡法線的實際「內傾立刃角」與「身體距雪面夾角」
+    const netInclination = Math.min(85, Math.abs(bodyLeanDeg - slopeAngleDeg));
+    const snowSurfaceGap = Math.max(5, 90 - netInclination);
+    let levelTag = '基礎走刃傾角';
+    if (netInclination >= 56) levelTag = '🔥 貼地低姿摸雪級傾角！';
+    else if (netInclination >= 40) levelTag = '⭐ 高立刃進階深弧區間！';
+    else if (netInclination >= 24) levelTag = '👍 穩定中級刻滑傾角';
+
+    return {
+      netInclination: Math.round(netInclination),
+      snowSurfaceGap: Math.round(snowSurfaceGap),
+      levelTag
+    };
+  }
+
+  function drawProtractorOverlay(canvas) {
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const w = canvas.width;
+    const h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+
+    if (!overlayEnabled || w === 0 || h === 0) return;
+
+    const cx = anchorNorm.x * w;
+    const cy = anchorNorm.y * h;
+    const lineLen = Math.max(w, h) * 0.85;
+
+    // 1. 繪製雪坡基準線（青藍色高對比虛線，亦可當雙肩平行參考線）
+    const slopeRad = (slopeAngleDeg * Math.PI) / 180;
+    ctx.save();
+    ctx.strokeStyle = '#38bdf8';
+    ctx.lineWidth = 3;
+    ctx.setLineDash([10, 7]);
+    ctx.beginPath();
+    ctx.moveTo(cx - Math.cos(slopeRad) * lineLen, cy - Math.sin(slopeRad) * lineLen);
+    ctx.lineTo(cx + Math.cos(slopeRad) * lineLen, cy + Math.sin(slopeRad) * lineLen);
+    ctx.stroke();
+
+    // 再畫一條上方平行的「雙肩水平檢查虛線」（幫助檢查有沒有高低肩或開肩）
+    const shoulderYOffset = h * 0.36;
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.5)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(cx - Math.cos(slopeRad) * (lineLen * 0.6), cy - shoulderYOffset - Math.sin(slopeRad) * (lineLen * 0.6));
+    ctx.lineTo(cx + Math.cos(slopeRad) * (lineLen * 0.6), cy - shoulderYOffset + Math.sin(slopeRad) * (lineLen * 0.6));
+    ctx.stroke();
+    ctx.restore();
+
+    // 2. 繪製雪坡垂直法線（淡白色參考線：0度直立基準）
+    const normalRad = slopeRad - Math.PI / 2;
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.38)';
+    ctx.lineWidth = 1.8;
+    ctx.setLineDash([4, 5]);
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + Math.cos(normalRad) * (h * 0.65), cy + Math.sin(normalRad) * (h * 0.65));
+    ctx.stroke();
+    ctx.restore();
+
+    // 3. 繪製身體立刃軸心線（橘金色螢光實線：從鋼邊支點穿過骨盆與胸口）
+    const bodyRad = ((bodyLeanDeg - 90) * Math.PI) / 180;
+    ctx.save();
+    ctx.strokeStyle = '#fbbf24';
+    ctx.lineWidth = 4;
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.7)';
+    ctx.shadowBlur = 6;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + Math.cos(bodyRad) * (h * 0.72), cy + Math.sin(bodyRad) * (h * 0.72));
+    ctx.stroke();
+    ctx.restore();
+
+    // 4. 繪製傾角扇形弧線
+    const arcRadius = Math.min(w, h) * 0.18;
+    ctx.save();
+    ctx.strokeStyle = '#10b981';
+    ctx.fillStyle = 'rgba(16, 185, 129, 0.22)';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    const startA = Math.min(normalRad, bodyRad);
+    const endA = Math.max(normalRad, bodyRad);
+    ctx.arc(cx, cy, arcRadius, startA, endA);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+
+    // 5. 繪製鋼邊可拖曳圓心準星
+    ctx.save();
+    ctx.fillStyle = '#fbbf24';
+    ctx.strokeStyle = '#09101d';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(cx, cy, 10, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+
+    // 6. 畫面左上角即時中文角度浮水印標籤
+    const stats = getCarvingAngleStats();
+    ctx.save();
+    ctx.fillStyle = 'rgba(9, 16, 29, 0.78)';
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.6)';
+    ctx.lineWidth = 1.5;
+    const boxW = Math.min(w - 20, 236);
+    ctx.beginPath();
+    ctx.roundRect ? ctx.roundRect(10, 10, boxW, 56, 10) : ctx.rect(10, 10, boxW, 56);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = '#fbbf24';
+    ctx.font = 'bold 15px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+    ctx.fillText(`內傾立刃角：${stats.netInclination}°（距雪面 ${stats.snowSurfaceGap}°）`, 20, 33);
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = '12px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+    ctx.fillText(`雪坡基準 ${slopeAngleDeg}°｜手指可拖曳黃點對齊鋼邊`, 20, 53);
+    ctx.restore();
+  }
+
+  function syncCanvasSize() {
+    const wrap = document.getElementById('videoStageWrap');
+    const canvas = document.getElementById('videoAngleCanvas');
+    if (!wrap || !canvas) return;
+    const rect = wrap.getBoundingClientRect();
+    if (rect.width > 0 && rect.height > 0) {
+      canvas.width = Math.round(rect.width);
+      canvas.height = Math.round(rect.height);
+      drawProtractorOverlay(canvas);
+    }
+  }
+
+  function updateAngleReadoutUI() {
+    const stats = getCarvingAngleStats();
+    const readoutEl = document.getElementById('videoAngleReadout');
+    if (readoutEl) {
+      readoutEl.innerHTML = `
+        <strong>📐 身體內傾立刃角：${stats.netInclination}°</strong>（身體與雪面夾角 ${stats.snowSurfaceGap}°）<br/>
+        <span style="color:var(--accent-carve); font-weight:700;">${stats.levelTag}</span>
+      `;
+    }
+    const lblSlope = document.getElementById('lblSlopeDeg');
+    const lblBody = document.getElementById('lblBodyDeg');
+    if (lblSlope) lblSlope.textContent = `${slopeAngleDeg > 0 ? '+' : ''}${slopeAngleDeg}°`;
+    if (lblBody) lblBody.textContent = `${bodyLeanDeg > 0 ? '+' : ''}${bodyLeanDeg}°`;
+    syncCanvasSize();
+  }
+
+  function formatTimeSec(sec) {
+    if (!sec || isNaN(sec)) return '00.0 秒';
+    return `${sec.toFixed(2)} 秒`;
+  }
+
+  function initVideoLab(showToast) {
+    const fileInput = document.getElementById('inputVideoFile');
+    const video = document.getElementById('carveVideoPlayer');
+    const canvas = document.getElementById('videoAngleCanvas');
+    const seekSlider = document.getElementById('videoSeekSlider');
+    const timeLabel = document.getElementById('videoTimeLabel');
+    const emptyHint = document.getElementById('videoEmptyPlaceholder');
+
+    if (!fileInput || !video || !canvas) return;
+
+    // 載入手機本地影片
+    fileInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      if (currentVideoUrl) URL.revokeObjectURL(currentVideoUrl);
+      currentVideoUrl = URL.createObjectURL(file);
+      video.src = currentVideoUrl;
+      video.load();
+      if (emptyHint) emptyHint.style.display = 'none';
+      video.style.display = 'block';
+      showToast('已載入滑行影片！可用下方慢動作與逐格按鈕定格檢視');
+    });
+
+    video.addEventListener('loadedmetadata', () => {
+      seekSlider.max = String(video.duration || 10);
+      seekSlider.step = '0.02';
+      seekSlider.value = '0';
+      timeLabel.textContent = `0.00 秒 ／ ${(video.duration || 0).toFixed(2)} 秒`;
+      setTimeout(syncCanvasSize, 60);
+    });
+
+    video.addEventListener('timeupdate', () => {
+      if (!seekSlider.matches(':active')) {
+        seekSlider.value = String(video.currentTime || 0);
+      }
+      timeLabel.textContent = `${formatTimeSec(video.currentTime)} ／ ${formatTimeSec(video.duration)}`;
+    });
+
+    seekSlider.addEventListener('input', () => {
+      video.pause();
+      video.currentTime = Number(seekSlider.value) || 0;
+    });
+
+    // 播放／暫停與逐格微調
+    document.getElementById('btnVideoPlayPause').addEventListener('click', () => {
+      if (!video.src) {
+        showToast('請先點上方按鈕從相簿載入一段滑行影片喔！');
+        return;
+      }
+      if (video.paused) {
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    });
+
+    document.getElementById('btnFramePrev').addEventListener('click', () => {
+      if (!video.src) return;
+      video.pause();
+      video.currentTime = Math.max(0, (video.currentTime || 0) - 0.08);
+    });
+
+    document.getElementById('btnFrameNext').addEventListener('click', () => {
+      if (!video.src) return;
+      video.pause();
+      video.currentTime = Math.min(video.duration || 0, (video.currentTime || 0) + 0.08);
+    });
+
+    // 慢動作倍率按鈕
+    document.querySelectorAll('.btn-video-speed').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const rate = Number(btn.getAttribute('data-rate')) || 1;
+        video.playbackRate = rate;
+        document.querySelectorAll('.btn-video-speed').forEach((b) => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        showToast(`播放速度已切換為 ${rate} 倍`);
+      });
+    });
+
+    // 輔助線開關與角度拉桿
+    document.getElementById('btnToggleOverlay').addEventListener('click', (e) => {
+      overlayEnabled = !overlayEnabled;
+      e.currentTarget.textContent = overlayEnabled ? '📐 隱藏輔助線' : '📐 顯示輔助線';
+      drawProtractorOverlay(canvas);
+    });
+
+    document.getElementById('sliderSlopeDeg').addEventListener('input', (e) => {
+      slopeAngleDeg = Number(e.target.value) || 0;
+      updateAngleReadoutUI();
+    });
+
+    document.getElementById('sliderBodyDeg').addEventListener('input', (e) => {
+      bodyLeanDeg = Number(e.target.value) || 0;
+      updateAngleReadoutUI();
+    });
+
+    // 手指觸控或滑鼠拖曳黃色鋼邊圓心準星
+    function updateAnchorFromPointer(clientX, clientY) {
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+      anchorNorm.x = Math.max(0.08, Math.min(0.92, (clientX - rect.left) / rect.width));
+      anchorNorm.y = Math.max(0.12, Math.min(0.95, (clientY - rect.top) / rect.height));
+      drawProtractorOverlay(canvas);
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      if (!overlayEnabled) return;
+      isDraggingAnchor = true;
+      canvas.setPointerCapture && canvas.setPointerCapture(e.pointerId);
+      updateAnchorFromPointer(e.clientX, e.clientY);
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (!isDraggingAnchor) return;
+      updateAnchorFromPointer(e.clientX, e.clientY);
+    });
+
+    canvas.addEventListener('pointerup', () => {
+      isDraggingAnchor = false;
+    });
+
+    // 擷取定格畫面（含傾角輔助線）存回手機
+    document.getElementById('btnCaptureFrame').addEventListener('click', () => {
+      if (!video.src || !video.videoWidth) {
+        showToast('請先載入影片並定格在想分析的畫面！');
+        return;
+      }
+      video.pause();
+      const outCanvas = document.createElement('canvas');
+      outCanvas.width = video.videoWidth;
+      outCanvas.height = video.videoHeight;
+      const outCtx = outCanvas.getContext('2d');
+      outCtx.drawImage(video, 0, 0, outCanvas.width, outCanvas.height);
+
+      if (overlayEnabled) {
+        // 同步將目前輔助線等比例繪製至高畫質輸出畫布
+        drawProtractorOverlay(outCanvas);
+      }
+
+      outCanvas.toBlob((blob) => {
+        if (!blob) return;
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        const stats = getCarvingAngleStats();
+        a.download = `刻滑傾角分析_${stats.netInclination}度_${Date.now()}.png`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        showToast('📸 已匯出含傾角線的定格分析截圖！');
+      }, 'image/png');
+    });
+
+    window.addEventListener('resize', syncCanvasSize);
+    updateAngleReadoutUI();
+  }
+
+  window.SkiApp.VideoLab = {
+    initVideoLab,
+    syncCanvasSize
+  };
+})();
+
+
+/**
+ * 刻滑雪伴 — 長野站東口出發・大眾交通專屬特仕版 主控制器
+ * 18 座長野鄰近雪場橫向 PK、直達巴士／新幹線鐵道一鍵篩選、購票與末班車提醒、
+ * 白話刻滑技能樹、纜車慢動作傾角影片檢視器、雪板打蠟管家與打卡日誌
+ */
+(function () {
+  const {
+    NAGANO_STATION,
+    TRANSIT_FILTERS,
+    RESORTS,
+    CARVING_STAGES,
+    TROUBLESHOOTING_CARDS,
+    Weather,
+    Tracker,
+    VideoLab
+  } = window.SkiApp;
+
+  const SNOW_FEEL_OPTIONS = ['極品麵條雪', '乾冷硬實', '新雪偏軟', '午後亂雪', '微濕思樂冰'];
+  const FATIGUE_OPTIONS = [
+    { id: 'fresh', label: '💪 精神飽滿' },
+    { id: 'moderate', label: '🦵 大腿微酸' },
+    { id: 'heavy', label: '🔥 鐵腿警戒' }
+  ];
+
+  let currentGuideResortId = 'togari';
+  let latestWeatherMap = {};
+  let userGpsCoords = null;
+  let toastTimer = null;
+
+  function showToast(text) {
+    const el = document.getElementById('toastMsg');
+    if (!el) return;
+    el.textContent = text;
+    el.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+  }
+
+  function escapeHtml(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/\x22/g, '&quot;');
+  }
+
+  function getResortById(id) {
+    return RESORTS.find((r) => r.id === id) || RESORTS[0];
+  }
+
+  function renderStars(count) {
+    const n = Math.max(1, Math.min(5, Math.round(count || 4)));
+    return '★'.repeat(n) + '☆'.repeat(5 - n);
+  }
+
+  // ==================== 主題深淺色切換 ====================
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    const icon = document.getElementById('themeIcon');
+    const label = document.getElementById('themeLabel');
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (theme === 'light') {
+      icon.textContent = '🌙';
+      label.textContent = '深色版';
+      if (metaTheme) metaTheme.setAttribute('content', '#eef3f9');
+    } else {
+      icon.textContent = '☀️';
+      label.textContent = '強光版';
+      if (metaTheme) metaTheme.setAttribute('content', '#09101d');
+    }
+  }
+
+  // ==================== 底部五大導覽分頁切換 ====================
+  function switchTab(tabId) {
+    document.querySelectorAll('.tab-panel').forEach((p) => {
+      p.classList.toggle('active', p.id === tabId);
+    });
+    document.querySelectorAll('.nav-tab-btn').forEach((b) => {
+      b.classList.toggle('active', b.getAttribute('data-tab') === tabId);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    if (tabId === 'tab-guide') {
+      renderGuideDetail();
+    } else if (tabId === 'tab-skills') {
+      renderSkillsTree();
+    } else if (tabId === 'tab-video') {
+      if (VideoLab && VideoLab.syncCanvasSize) {
+        setTimeout(VideoLab.syncCanvasSize, 50);
+      }
+    } else if (tabId === 'tab-log') {
+      renderLogTab();
+    }
+  }
+
+  // ==================== 分頁一：長野站東口出發選場橫向 PK ====================
+  function renderTransitFilterChips() {
+    const activeFilter = Tracker.getState().transitFilter || 'all';
+    const wrap = document.getElementById('transitFilterChips');
+    if (!wrap) return;
+
+    const counts = {
+      all: RESORTS.length,
+      direct_bus: RESORTS.filter((r) => r.transitCategory === 'direct_bus').length,
+      rail_transfer: RESORTS.filter((r) => r.transitCategory === 'rail_transfer').length
+    };
+
+    wrap.innerHTML = TRANSIT_FILTERS.map((f) => {
+      const selected = f.id === activeFilter;
+      const label =
+        f.id === 'all'
+          ? `全部雪場（${counts.all}座）`
+          : f.id === 'direct_bus'
+          ? `🚌 車站直達巴士・免轉乘（${counts.direct_bus}座）`
+          : `🚄 新幹線／鐵道轉乘（${counts.rail_transfer}座）`;
+      return `<button type="button" class="choice-chip ${selected ? 'selected' : ''} btn-transit-filter" data-filter="${f.id}">${escapeHtml(label)}</button>`;
+    }).join('');
+  }
+
+  function updateModeSwitchUI() {
+    const mode = Tracker.getState().decisionMode;
+    const btnCarve = document.getElementById('btnModeCarving');
+    const btnPowder = document.getElementById('btnModePowder');
+    const hint = document.getElementById('radarSortHint');
+
+    btnCarve.classList.toggle('active-carve', mode === 'carving');
+    btnPowder.classList.toggle('active-powder', mode === 'powder');
+
+    if (mode === 'carving') {
+      hint.textContent = '🔪 目前按「刻滑適滑度」排序（日本氣象廳高解析網格）：優先推薦微風、視線清晰、零下緊實壓雪道';
+    } else {
+      hint.textContent = '❄️ 目前按「追粉指數」排序（日本氣象廳高解析網格）：優先推薦新雪深厚、乾冷低溫且未停纜車雪場';
+    }
+  }
+
+  function getFilteredResorts() {
+    const filter = Tracker.getState().transitFilter || 'all';
+    if (filter === 'all') return RESORTS;
+    return RESORTS.filter((r) => r.transitCategory === filter);
+  }
+
+  async function loadAndRenderRadar(forceRefresh = false) {
+    const container = document.getElementById('radarResortList');
+    renderTransitFilterChips();
+    updateModeSwitchUI();
+
+    const targetResorts = getFilteredResorts();
+    const needFetch = forceRefresh || RESORTS.some((r) => !latestWeatherMap[r.id]);
+
+    if (needFetch) {
+      container.innerHTML = `
+        <div class="card" style="text-align:center; padding:24px;">
+          <p style="margin:0; font-weight:700;">❄️ 正在同步長野站鄰近 ${RESORTS.length} 座雪場「山頂＋山麓」高解析氣象與風速...</p>
+        </div>
+      `;
+      const allPairs = await Weather.fetchBatchResortsWeather(RESORTS, forceRefresh);
+      allPairs.forEach(({ resort, weather }) => {
+        latestWeatherMap[resort.id] = weather;
+      });
+    }
+
+    const filteredPairs = targetResorts.map((resort) => ({
+      resort,
+      weather: latestWeatherMap[resort.id]
+    }));
+
+    renderRadarCards(filteredPairs);
+  }
+
+  function renderRadarCards(pairs) {
+    const container = document.getElementById('radarResortList');
+    const mode = Tracker.getState().decisionMode;
+
+    const sorted = [...pairs].sort((a, b) => {
+      const scoreA = mode === 'carving' ? a.weather.carvingScore : a.weather.powderScore;
+      const scoreB = mode === 'carving' ? b.weather.carvingScore : b.weather.powderScore;
+      if (scoreB !== scoreA) return scoreB - scoreA;
+      return (a.resort.transitFromBase?.durationMin || 99) - (b.resort.transitFromBase?.durationMin || 99);
+    });
+
+    container.innerHTML = sorted
+      .map(({ resort, weather }, idx) => {
+        const rank = idx + 1;
+        const isCarve = mode === 'carving';
+        const score = isCarve ? weather.carvingScore : weather.powderScore;
+        const stars = isCarve ? weather.carvingStars : weather.powderStars;
+        const verdict = isCarve ? weather.carvingVerdict : weather.powderVerdict;
+        const scoreTitle = isCarve ? '刻滑適滑' : '追粉推薦';
+
+        const riskClass =
+          weather.liftRisk.level === 'low'
+            ? 'pill-ok'
+            : weather.liftRisk.level === 'medium'
+            ? 'pill-warn'
+            : 'pill-danger';
+
+        const durationText = `長野站出發約 ${resort.transitFromBase.durationMin} 分鐘`;
+        const gpsDistText = userGpsCoords
+          ? `・距你目前定位 ${Weather.haversineKm(userGpsCoords.lat, userGpsCoords.lon, resort.lat, resort.lon)} 公里`
+          : '';
+
+        const schedStatus = Weather.getMorningScheduleStatus(resort);
+        const schedBadgeHtml = schedStatus
+          ? `<span class="status-pill ${schedStatus.isLiveCountdown ? 'pill-warn' : 'pill-info'}">${escapeHtml(schedStatus.badgeText)}</span>`
+          : '';
+
+        const elevWarnHtml = weather.elevationWarning
+          ? `<div class="verdict-banner" style="border-left-color:var(--status-warn); margin-bottom:9px;">⚠️ <strong>上下山溫差提醒：</strong>${escapeHtml(weather.elevationWarning)}</div>`
+          : '';
+
+        return `
+          <article class="card ${rank === 1 ? 'card-featured' : ''}">
+            <div class="resort-pk-header">
+              <div>
+                <div style="display:flex; flex-wrap:wrap; gap:5px; align-items:center; margin-bottom:4px;">
+                  <span class="rank-badge ${rank <= 2 ? 'rank-top' : 'rank-normal'}" style="margin-bottom:0;">
+                    ${rank === 1 ? '👑 今日首選 #1' : rank === 2 ? '⭐ 熱門備案 #2' : `推薦 #${rank}`}
+                  </span>
+                  <span class="status-pill pill-info" style="padding:2px 8px; font-size:0.74rem;">${escapeHtml(resort.transitBadge)}</span>
+                </div>
+                <h3 class="resort-name-title">${escapeHtml(resort.name)}</h3>
+                <div class="resort-meta-line">
+                  ${escapeHtml(resort.regionLabel)}・${escapeHtml(durationText)}${escapeHtml(gpsDistText)}
+                </div>
+              </div>
+              <div class="score-box">
+                <div style="font-size:0.72rem; color:var(--text-muted); font-weight:700;">${scoreTitle}</div>
+                <div class="score-num">${score}<span style="font-size:0.75rem;">分</span></div>
+                <div class="score-stars">${renderStars(stars)}</div>
+              </div>
+            </div>
+
+            <div class="tag-row">
+              <span class="status-pill ${riskClass}">🚡 ${escapeHtml(weather.liftRisk.label)}</span>
+              <span class="status-pill pill-info">❄️ ${escapeHtml(weather.snowQualityLabel)}</span>
+              ${schedBadgeHtml}
+              ${weather.isOfflineFallback ? '<span class="status-pill pill-warn">離線快取資料</span>' : ''}
+            </div>
+
+            <div class="metrics-grid">
+              <div class="metric-cell">
+                <span class="metric-label">天氣能見度（日本氣象廳網格）</span>
+                <span class="metric-val">${weather.weatherMeta.icon} ${escapeHtml(weather.weatherMeta.text)}</span>
+              </div>
+              <div class="metric-cell">
+                <span class="metric-label">山頂 ／ 山麓即時氣溫</span>
+                <span class="metric-val">山頂 ${weather.tempTop}°C ／ 山麓 ${weather.tempBase}°C</span>
+              </div>
+              <div class="metric-cell">
+                <span class="metric-label">今日降雪／目前積雪</span>
+                <span class="metric-val">新雪 ${weather.todaySnowCm} 公分｜積雪 ${weather.snowDepthCm} 公分</span>
+              </div>
+              <div class="metric-cell">
+                <span class="metric-label">風向風速（山頂最大陣風）</span>
+                <span class="metric-val">${escapeHtml(weather.windDirText)} ${weather.windSpeed}（陣風 ${weather.windGust}）公里/時</span>
+              </div>
+            </div>
+
+            ${elevWarnHtml}
+
+            <div class="verdict-banner">
+              <strong>今日建議：</strong>${escapeHtml(verdict)}<br/>
+              <span style="font-size:0.82rem; color:var(--text-muted);">
+                🚶 <strong>東口出發：</strong>${escapeHtml(resort.transitFromBase.boardingSpot)}
+              </span>
+            </div>
+
+            <div class="live-cam-row">
+              <a href="${escapeHtml(resort.liveCamUrl)}" target="_blank" rel="noopener noreferrer" class="ext-link-btn">📹 即時雪況鏡頭</a>
+              <a href="${escapeHtml(resort.liftStatusUrl)}" target="_blank" rel="noopener noreferrer" class="ext-link-btn">🚡 官方纜車狀態</a>
+            </div>
+
+            <div class="card-action-row">
+              <button type="button" class="secondary-btn btn-open-guide" data-id="${escapeHtml(resort.id)}">
+                🚌 購票・時刻・末班車
+              </button>
+              <button type="button" class="primary-btn btn-set-today-resort" data-id="${escapeHtml(resort.id)}">
+                🎯 設為今日目標
+              </button>
+            </div>
+          </article>
+        `;
+      })
+      .join('');
+  }
+
+  // ==================== GPS 定位目前距離 ====================
+  function handleGpsLocate() {
+    const banner = document.getElementById('gpsStatusBanner');
+    banner.style.display = 'block';
+
+    if (!navigator.geolocation) {
+      banner.innerHTML = '⚠️ 你的瀏覽器目前不支援定位功能，上方已預設以「長野站東口」為出發點排序。';
+      return;
+    }
+
+    banner.innerHTML = '📡 正在取得你的目前衛星定位與各雪場距離...';
+    navigator.geolocation.getCurrentPosition(
+      async (pos) => {
+        userGpsCoords = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+        const withDist = RESORTS.map((r) => ({
+          resort: r,
+          distKm: Weather.haversineKm(userGpsCoords.lat, userGpsCoords.lon, r.lat, r.lon)
+        })).sort((a, b) => a.distKm - b.distKm);
+
+        const nearest = withDist[0];
+        const distToNaganoSt = Weather.haversineKm(
+          userGpsCoords.lat,
+          userGpsCoords.lon,
+          NAGANO_STATION.lat,
+          NAGANO_STATION.lon
+        );
+
+        banner.innerHTML = `
+          📍 <strong>定位成功！</strong>你距離長野站東口約 <strong>${distToNaganoSt} 公里</strong>；距離你最近的雪場為 <strong>${escapeHtml(nearest.resort.name)}</strong>（直線約 ${nearest.distKm} 公里）。
+        `;
+        loadAndRenderRadar(false);
+      },
+      () => {
+        banner.innerHTML = 'ℹ️ 未啟用定位權限（完全不影響使用！系統已預設以你住宿的「長野站東口」計算全部 18 座雪場車程與發車倒數）。';
+      },
+      { enableHighAccuracy: false, timeout: 8000 }
+    );
+  }
+
+  // ==================== 分頁二：雪場深度攻略、購票刷卡與末班車提醒 ====================
+  function populateResortDropdowns() {
+    const state = Tracker.getState();
+    const guideSel = document.getElementById('selectGuideResort');
+    const todaySel = document.getElementById('selectTodayResort');
+
+    const optionsHtml = RESORTS.map(
+      (r) => `<option value="${escapeHtml(r.id)}">${escapeHtml(r.name)}（${escapeHtml(r.transitBadge)}・約${r.transitFromBase.durationMin}分）</option>`
+    ).join('');
+
+    guideSel.innerHTML = optionsHtml;
+    if (RESORTS.some((r) => r.id === currentGuideResortId)) {
+      guideSel.value = currentGuideResortId;
+    }
+
+    todaySel.innerHTML = optionsHtml;
+    if (RESORTS.some((r) => r.id === state.todayGoal.resortId)) {
+      todaySel.value = state.todayGoal.resortId;
+    }
+  }
+
+  async function renderGuideDetail() {
+    const resort = getResortById(currentGuideResortId);
+    const container = document.getElementById('guideDetailContainer');
+    document.getElementById('selectGuideResort').value = resort.id;
+
+    let weather = latestWeatherMap[resort.id];
+    if (!weather) {
+      container.innerHTML = '<div class="card"><p style="margin:0;">正在載入雪場山頂／山麓雙海拔氣象與三日預報...</p></div>';
+      weather = await Weather.fetchResortWeather(resort, false);
+      latestWeatherMap[resort.id] = weather;
+    }
+
+    const originParam = userGpsCoords
+      ? `${userGpsCoords.lat},${userGpsCoords.lon}`
+      : `${NAGANO_STATION.lat},${NAGANO_STATION.lon}`;
+    const mapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(originParam)}&destination=${resort.lat},${resort.lon}&travelmode=transit`;
+
+    const schedStatus = Weather.getMorningScheduleStatus(resort);
+    const morningTimes = resort.transitFromBase.morningSchedule || [];
+    const scheduleCardHtml =
+      morningTimes.length > 0
+        ? `
+        <div class="transit-item">
+          <strong>⏱️ 長野站早班車發車時刻快查（${escapeHtml(schedStatus ? schedStatus.badgeText : '')}）</strong>
+          <div class="schedule-chips">
+            ${morningTimes
+              .map(
+                (t) =>
+                  `<span class="time-badge ${schedStatus && schedStatus.nextTime === t ? 'next-up' : ''}">${escapeHtml(t)}</span>`
+              )
+              .join('')}
+          </div>
+          <div class="muted-note" style="margin-top:6px;">${escapeHtml(resort.transitFromBase.scheduleNote)}（請以當季車站時刻表為準）</div>
+        </div>
+      `
+        : '';
+
+    const forecastHtml =
+      weather.forecastDays && weather.forecastDays.length > 0
+        ? `
+        <div class="forecast-3day-grid">
+          ${weather.forecastDays
+            .map((fd, i) => {
+              const dayTitle = i === 0 ? '今日' : i === 1 ? '明日' : '後日';
+              return `
+                <div class="forecast-day-box">
+                  <div style="font-size:0.78rem; color:var(--text-muted); font-weight:700;">${dayTitle}</div>
+                  <div style="font-size:1.4rem; margin:4px 0;">${fd.icon}</div>
+                  <div style="font-size:0.8rem; font-weight:700;">${fd.min}° ~ ${fd.max}°C</div>
+                  <div style="font-size:0.77rem; color:var(--accent-primary); margin-top:3px;">降雪 ${fd.snowCm} 公分</div>
+                </div>
+              `;
+            })
+            .join('')}
+        </div>
+      `
+        : '';
+
+    container.innerHTML = `
+      <div class="card card-featured">
+        <div class="resort-pk-header">
+          <div>
+            <div class="tag-row" style="margin-bottom:4px;">
+              <span class="status-pill pill-info">${escapeHtml(resort.regionLabel)}</span>
+              <span class="status-pill pill-ok">${escapeHtml(resort.transitBadge)}</span>
+            </div>
+            <h2 class="resort-name-title" style="margin-top:4px; font-size:1.28rem;">${escapeHtml(resort.name)}</h2>
+            <div class="resort-meta-line">
+              山頂 ${resort.elevationTop} 公尺（${weather.tempTop}°C） ／ 山麓 ${resort.elevationBase} 公尺（${weather.tempBase}°C）
+            </div>
+          </div>
+        </div>
+
+        <div class="tag-row" style="margin-top:8px;">
+          <span class="status-pill pill-ok">🔪 刻滑友善度 ${renderStars(resort.carvingRating)}</span>
+          <span class="status-pill pill-info">❄️ 粉雪潛力 ${renderStars(resort.powderRating)}</span>
+        </div>
+
+        <div class="live-cam-row" style="margin-top:10px;">
+          <a href="${escapeHtml(resort.liveCamUrl)}" target="_blank" rel="noopener noreferrer" class="ext-link-btn">📹 開啟雪場即時鏡頭</a>
+          <a href="${escapeHtml(resort.liftStatusUrl)}" target="_blank" rel="noopener noreferrer" class="ext-link-btn">🚡 官方今日纜車運行表</a>
+        </div>
+
+        <div class="verdict-banner" style="margin-top:10px;">
+          <strong>雪場刻滑亮點：</strong>${escapeHtml(resort.carvingHighlight)}
+        </div>
+
+        <h3 class="section-title" style="font-size:0.98rem; margin-top:14px;">🏂 必滑壓雪練功道點名</h3>
+        <ul class="trail-list">
+          ${(resort.bestTrails || []).map((t) => `<li>${escapeHtml(t)}</li>`).join('')}
+        </ul>
+
+        <div class="verdict-banner" style="margin-top:14px; border-left-color:var(--accent-carve);">
+          <strong>🌬️ 風向與抗風備案筆記：</strong>${escapeHtml(resort.windNote)}
+        </div>
+
+        <button type="button" class="primary-btn" id="btnGuideSetToday" style="width:100%; margin-top:4px;">
+          🎯 決定今天去這間！設為今日打卡雪場
+        </button>
+      </div>
+
+      <div class="card">
+        <h3 class="section-title">🚌 長野站東口大眾交通完全攻略（車程約 ${resort.transitFromBase.durationMin} 分鐘）</h3>
+        <div class="transit-kv">
+          <div class="transit-item">
+            <strong>🚶 從長野站東口飯店出發步行路線</strong>
+            <span>${escapeHtml(resort.transitFromBase.eastExitWalk)}</span>
+          </div>
+          ${scheduleCardHtml}
+          <div class="transit-item">
+            <strong>🚄 搭乘路線與月台／站牌號碼</strong>
+            <span><strong>上車點：</strong>${escapeHtml(resort.transitFromBase.boardingSpot)}<br/>${escapeHtml(resort.transitFromBase.method)}</span>
+          </div>
+          <div class="transit-item">
+            <strong>💴 購票・刷卡與省錢防踩雷提醒</strong>
+            <span>${escapeHtml(resort.transitFromBase.ticketTip)}</span>
+          </div>
+          <div class="transit-item">
+            <strong>⏰ 早鳥搶第一趟壓雪（黃金麵條雪）建議</strong>
+            <span>${escapeHtml(resort.transitFromBase.firstDepartureTip)}</span>
+          </div>
+          <div class="transit-item" style="border-color:var(--accent-carve);">
+            <strong style="color:var(--accent-carve);">🌙 回程末班車警戒提醒（避免錯過班車受困山上！）</strong>
+            <span>${escapeHtml(resort.transitFromBase.lastReturnTip)}</span>
+          </div>
+        </div>
+
+        <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="secondary-btn" style="width:100%; text-decoration:none; padding:12px;">
+          🗺️ 開啟「長野站東口 → ${escapeHtml(resort.name)}」大眾運輸路線導航
+        </a>
+      </div>
+
+      <div class="card">
+        <h3 class="section-title">🌨️ 未來三日雪況與氣溫趨勢（日本氣象廳高解析網格）</h3>
+        <p class="muted-note">結冰高度：約海拔 ${weather.freezingLevel != null ? weather.freezingLevel + ' 公尺' : '零下全山結冰'}｜未來三日累計降雪預估：${weather.next3DaysSnowCm} 公分</p>
+        ${forecastHtml}
+      </div>
+    `;
+
+    document.getElementById('btnGuideSetToday').addEventListener('click', () => {
+      setResortAsTodayGoal(resort.id);
+    });
+  }
+
+  function setResortAsTodayGoal(resortId) {
+    const resort = getResortById(resortId);
+    Tracker.updateTodayGoal({
+      resortId: resort.id,
+      resortName: resort.name
+    });
+    populateResortDropdowns();
+    showToast(`已將「${resort.name}」設為今日目標雪場！`);
+    switchTab('tab-log');
+  }
+
+  // ==================== 分頁三：白話體感刻滑技能樹 ＆ 卡關急救包 ====================
+  function renderSkillsTree() {
+    const state = Tracker.getState();
+    const stats = Tracker.getSeasonStats();
+    const pct = stats.totalSkills > 0 ? Math.round((stats.masteredCount / stats.totalSkills) * 100) : 0;
+
+    document.getElementById('skillMasteryText').textContent =
+      `已掌握 ${stats.masteredCount}・練習中 ${stats.practicingCount} ／ 共 ${stats.totalSkills} 項`;
+    document.getElementById('skillMasteryBar').style.width = `${pct}%`;
+
+    const statusMeta = {
+      none: { label: '⚪ 未開始（點此切換）', cls: 'st-none' },
+      practicing: { label: '🔥 練習中', cls: 'st-practicing' },
+      mastered: { label: '✅ 已穩定掌握', cls: 'st-mastered' }
+    };
+
+    const focusIds = state.todayGoal.focusSkillIds || [];
+
+    const container = document.getElementById('skillsStageContainer');
+    container.innerHTML = CARVING_STAGES.map(
+      (stage) => `
+        <div class="card">
+          <h3 class="section-title">${escapeHtml(stage.name)}</h3>
+          <p class="muted-note">${escapeHtml(stage.summary)}</p>
+          ${stage.skills
+            .map((sk) => {
+              const st = state.skillProgress[sk.id] || 'none';
+              const meta = statusMeta[st] || statusMeta.none;
+              const isFocus = focusIds.includes(sk.id);
+              return `
+                <div class="skill-item-card">
+                  <div class="skill-top-row">
+                    <h4 class="skill-title">${escapeHtml(sk.title)}</h4>
+                    <button type="button" class="skill-status-btn ${meta.cls} btn-cycle-skill" data-id="${escapeHtml(sk.id)}">
+                      ${meta.label}
+                    </button>
+                  </div>
+                  <div class="skill-detail-block">
+                    <strong>💡 白話體感口訣：</strong>${escapeHtml(sk.cue)}
+                  </div>
+                  <div class="skill-detail-block">
+                    <strong>🔍 雪道自我驗收：</strong>${escapeHtml(sk.check)}
+                  </div>
+                  <div class="skill-pitfall">
+                    <strong>⚠️ 常見失誤：</strong>${escapeHtml(sk.pitfall)}
+                  </div>
+                  <div style="margin-top:9px; display:flex; justify-content:flex-end;">
+                    <button type="button" class="icon-pill-btn btn-toggle-focus-from-tree" data-id="${escapeHtml(sk.id)}"
+                      style="${isFocus ? 'border-color:var(--accent-primary); color:var(--accent-primary); background:var(--accent-primary-bg);' : ''}">
+                      ${isFocus ? '🎯 已列入今日專注課題' : '＋ 列入今日專注課題'}
+                    </button>
+                  </div>
+                </div>
+              `;
+            })
+            .join('')}
+        </div>
+      `
+    ).join('');
+  }
+
+  function renderTroubleshooting() {
+    const container = document.getElementById('troubleshootingContainer');
+    container.innerHTML = TROUBLESHOOTING_CARDS.map(
+      (item, idx) => `
+        <details class="trouble-card" ${idx === 0 ? 'open' : ''}>
+          <summary class="trouble-summary">
+            <span>❓ ${escapeHtml(item.symptom)}</span>
+            <span style="color:var(--accent-primary); font-size:0.85rem; flex-shrink:0;">展開處方 ▾</span>
+          </summary>
+          <div class="trouble-body">
+            <p style="margin:10px 0 8px;"><strong>🔎 為什麼會這樣：</strong>${escapeHtml(item.cause)}</p>
+            <div class="verdict-banner" style="margin:0; border-left-color:var(--status-ok);">
+              <strong>✅ 下一趟立刻這樣調：</strong>${escapeHtml(item.fixNextRun)}
+            </div>
+          </div>
+        </details>
+      `
+    ).join('');
+  }
+
+  // ==================== 分頁五：每日打卡、雪板打蠟管家、固定器角度與賽季日誌 ====================
+  function renderLogTab() {
+    const state = Tracker.getState();
+    const g = state.todayGoal;
+    const skillsMap = Tracker.getAllSkillsMap();
+
+    document.getElementById('todayDateBadge').textContent = `日期：${g.date}`;
+    populateResortDropdowns();
+
+    const focusListEl = document.getElementById('todayFocusList');
+    if (!g.focusSkillIds || g.focusSkillIds.length === 0) {
+      focusListEl.innerHTML = '<div class="muted-note">尚未勾選今日專注課題，點右上角「＋ 挑選課題」選 1～2 個今天想突破的動作吧！</div>';
+    } else {
+      focusListEl.innerHTML = g.focusSkillIds
+        .map((id) => {
+          const sk = skillsMap[id];
+          if (!sk) return '';
+          return `
+            <div class="focus-cue-box">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <strong style="color:var(--accent-carve);">🎯 ${escapeHtml(sk.title)}</strong>
+                <button type="button" class="icon-pill-btn btn-remove-focus" data-id="${escapeHtml(sk.id)}" style="padding:3px 9px; font-size:0.74rem;">移除</button>
+              </div>
+              <div style="margin-top:4px; color:var(--text-secondary);">${escapeHtml(sk.cue)}</div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    const pickerEl = document.getElementById('inlineSkillPicker');
+    pickerEl.innerHTML = CARVING_STAGES.map(
+      (st) => `
+        <div style="margin-bottom:8px;">
+          <div style="font-size:0.78rem; font-weight:800; color:var(--accent-primary); margin-bottom:5px;">${escapeHtml(st.name)}</div>
+          <div class="chip-group">
+            ${st.skills
+              .map((sk) => {
+                const selected = (g.focusSkillIds || []).includes(sk.id);
+                return `<button type="button" class="choice-chip ${selected ? 'selected' : ''} btn-pick-focus" data-id="${escapeHtml(sk.id)}">${escapeHtml(sk.title)}</button>`;
+              })
+              .join('')}
+          </div>
+        </div>
+      `
+    ).join('');
+
+    updateRunsUI();
+
+    document.getElementById('snowFeelChips').innerHTML = SNOW_FEEL_OPTIONS.map(
+      (opt) =>
+        `<button type="button" class="choice-chip ${g.snowFeel === opt ? 'selected' : ''} btn-snow-chip" data-val="${escapeHtml(opt)}">${escapeHtml(opt)}</button>`
+    ).join('');
+
+    document.getElementById('fatigueChips').innerHTML = FATIGUE_OPTIONS.map(
+      (opt) =>
+        `<button type="button" class="choice-chip ${g.fatigue === opt.id ? 'selected' : ''} btn-fatigue-chip" data-val="${opt.id}">${escapeHtml(opt.label)}</button>`
+    ).join('');
+
+    const stats = Tracker.getSeasonStats();
+    document.getElementById('fatigueWarningBox').style.display = stats.recentFatigueHigh ? 'block' : 'none';
+
+    document.getElementById('textareaTodayNote').value = g.note || '';
+    const activeSetup = Tracker.getActiveSetup();
+    document.getElementById('boundSetupHint').textContent = activeSetup
+      ? `🔧 目前使用角度設定：${activeSetup.name}（前腳 ${activeSetup.frontAngle} ／ 後腳 ${activeSetup.rearAngle}・站距 ${activeSetup.stanceWidth}）`
+      : '';
+
+    renderWaxManager();
+    renderSetupList();
+    renderSeasonDashboardAndLogs(stats);
+  }
+
+  function renderWaxManager() {
+    const g = Tracker.getState().todayGoal;
+    const targetWeather = latestWeatherMap[g.resortId] || null;
+    const waxInfo = Tracker.getWaxRecommendation(targetWeather);
+    const box = document.getElementById('waxManagerContainer');
+    if (!box) return;
+
+    const pct = Math.min(100, Math.round((waxInfo.daysSinceWax / Math.max(1, waxInfo.cycleTargetDays)) * 100));
+    const statusPillHtml = waxInfo.needWaxNow
+      ? '<span class="status-pill pill-warn">⚠️ 板底建議今晚補蠟！</span>'
+      : `<span class="status-pill pill-ok">✨ 板底狀態良好（已滑 ${waxInfo.daysSinceWax} / ${waxInfo.cycleTargetDays} 天）</span>`;
+
+    box.innerHTML = `
+      <div class="tag-row" style="justify-content:space-between; align-items:center;">
+        ${statusPillHtml}
+        <span style="font-size:0.78rem; color:var(--text-muted);">上次打蠟：${escapeHtml(waxInfo.lastWaxDate)}</span>
+      </div>
+
+      <div class="progress-bar-track">
+        <div class="progress-bar-fill" style="width:${pct}%; ${waxInfo.needWaxNow ? 'background:var(--status-warn);' : ''}"></div>
+      </div>
+
+      <div class="verdict-banner" style="margin-top:10px; border-left-color:${waxInfo.badgeColor};">
+        <div>
+          <strong>🕯️ 針對「${escapeHtml(g.resortName)}」溫度建議色蠟：</strong>
+          <span style="color:${waxInfo.badgeColor}; font-weight:900;">${escapeHtml(waxInfo.waxName)}</span>
+        </div>
+        <div style="margin-top:4px; font-size:0.84rem;">${escapeHtml(waxInfo.detail)}</div>
+      </div>
+
+      <div class="runs-adjust-row" style="margin-top:8px;">
+        <button type="button" class="primary-btn" id="btnRecordFreshWax" data-wax="${escapeHtml(waxInfo.waxName)}" style="flex:2; padding:10px;">
+          ✨ 今晚已重新打蠟（歸零計數）
+        </button>
+        <button type="button" class="secondary-btn" id="btnWaxPlusDay" style="flex:1;">＋1 天磨耗</button>
+      </div>
+    `;
+
+    document.getElementById('btnRecordFreshWax').addEventListener('click', (e) => {
+      const waxLabel = e.currentTarget.getAttribute('data-wax');
+      Tracker.recordFreshWax(waxLabel);
+      renderWaxManager();
+      showToast(`已記錄完成打蠟（${waxLabel}），板底磨耗天數已歸零！`);
+    });
+
+    document.getElementById('btnWaxPlusDay').addEventListener('click', () => {
+      Tracker.adjustWaxDays(1);
+      renderWaxManager();
+    });
+  }
+
+  function updateRunsUI() {
+    const g = Tracker.getState().todayGoal;
+    const done = g.completedRuns || 0;
+    const target = Math.max(1, g.targetRuns || 10);
+    const pct = Math.min(100, Math.round((done / target) * 100));
+
+    document.getElementById('runsCountDisplay').textContent = `${done} / ${target} 趟`;
+    document.getElementById('runsProgressBar').style.width = `${pct}%`;
+
+    const hintEl = document.getElementById('runsProgressHint');
+    if (done === 0) {
+      hintEl.textContent = '上纜車準備開滑！每專注滑完一趟就按下方大按鈕打卡';
+    } else if (done < target) {
+      hintEl.textContent = `太棒了！已完成 ${pct}%，還差 ${target - done} 趟達成今日目標！`;
+    } else {
+      hintEl.textContent = '🎉 今日刻滑專注目標圓滿達成！記得保留體力留意回程末班車、儲存今日筆記！';
+    }
+  }
+
+  function renderSetupList() {
+    const state = Tracker.getState();
+    const container = document.getElementById('setupListContainer');
+    container.innerHTML = state.setups
+      .map((s) => {
+        const isActive = s.id === state.activeSetupId;
+        return `
+          <div class="setup-item ${isActive ? 'active-setup' : ''}">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+              <div>
+                <strong style="font-size:0.96rem;">${escapeHtml(s.name)}</strong>
+                ${isActive ? '<span class="status-pill pill-ok" style="margin-left:6px;">目前使用中</span>' : ''}
+                <div style="font-size:0.86rem; color:var(--text-secondary); margin-top:4px;">
+                  前腳 <strong>${escapeHtml(s.frontAngle)}</strong> ／ 後腳 <strong>${escapeHtml(s.rearAngle)}</strong> ｜ 站距 ${escapeHtml(s.stanceWidth)} ｜ 背板前傾 ${escapeHtml(s.forwardLean)}
+                </div>
+                ${s.note ? `<div class="muted-note">備註：${escapeHtml(s.note)}</div>` : ''}
+              </div>
+              <div style="display:flex; flex-direction:column; gap:5px; flex-shrink:0;">
+                ${
+                  !isActive
+                    ? `<button type="button" class="icon-pill-btn btn-use-setup" data-id="${escapeHtml(s.id)}">套用</button>`
+                    : ''
+                }
+                ${
+                  state.setups.length > 1
+                    ? `<button type="button" class="icon-pill-btn btn-del-setup" data-id="${escapeHtml(s.id)}" style="color:var(--text-muted); font-size:0.75rem;">刪除</button>`
+                    : ''
+                }
+              </div>
+            </div>
+          </div>
+        `;
+      })
+      .join('');
+  }
+
+  function renderSeasonDashboardAndLogs(stats) {
+    const state = Tracker.getState();
+    document.getElementById('inputSeasonTarget').value = stats.seasonTargetDays;
+    const dayPct = Math.min(100, Math.round((stats.daysSkied / Math.max(1, stats.seasonTargetDays)) * 100));
+    document.getElementById('seasonDaysBar').style.width = `${dayPct}%`;
+
+    document.getElementById('seasonStatsGrid').innerHTML = `
+      <div class="stat-tile">
+        <div class="stat-big">第 ${stats.daysSkied} <span style="font-size:0.85rem; color:var(--text-muted);">/ ${stats.seasonTargetDays} 天</span></div>
+        <div class="metric-label">長野之旅已滑天數</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-big">${stats.totalRuns} <span style="font-size:0.85rem; color:var(--text-muted);">趟</span></div>
+        <div class="metric-label">累計刻滑專注趟數</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-big">${stats.uniqueResorts} <span style="font-size:0.85rem; color:var(--text-muted);">/ ${RESORTS.length} 座</span></div>
+        <div class="metric-label">已解鎖長野雪場</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-big">${stats.masteredCount} <span style="font-size:0.85rem; color:var(--text-muted);">/ ${stats.totalSkills} 項</span></div>
+        <div class="metric-label">已穩定掌握刻滑課題</div>
+      </div>
+    `;
+
+    const logsContainer = document.getElementById('savedLogsContainer');
+    const fatigueLabelMap = { fresh: '精神飽滿', moderate: '大腿微酸', heavy: '鐵腿警戒' };
+
+    if (!state.logs || state.logs.length === 0) {
+      logsContainer.innerHTML = '<div class="muted-note">尚無已儲存的日誌。滑完後點擊上方「💾 儲存今日滑行日誌」即可累積你的長野 15～20 天追雪足跡！</div>';
+      return;
+    }
+
+    logsContainer.innerHTML = state.logs
+      .map(
+        (log) => `
+        <div class="log-entry-card">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+            <div>
+              <strong style="color:var(--accent-primary);">${escapeHtml(log.date)}</strong>
+              <strong style="margin-left:6px; font-size:1rem;">${escapeHtml(log.resortName)}</strong>
+            </div>
+            <button type="button" class="icon-pill-btn btn-del-log" data-id="${escapeHtml(log.id)}" style="padding:3px 9px; font-size:0.74rem; color:var(--text-muted);">刪除</button>
+          </div>
+          <div class="tag-row" style="margin-top:6px; margin-bottom:6px;">
+            <span class="status-pill pill-ok">完成 ${log.completedRuns} / ${log.targetRuns} 趟</span>
+            <span class="status-pill pill-info">${escapeHtml(log.snowFeel)}</span>
+            <span class="status-pill ${log.fatigue === 'heavy' ? 'pill-warn' : 'pill-info'}">${escapeHtml(fatigueLabelMap[log.fatigue] || '正常')}</span>
+          </div>
+          ${
+            log.focusTitles && log.focusTitles.length
+              ? `<div style="font-size:0.83rem; color:var(--text-secondary);"><strong>專注課題：</strong>${escapeHtml(log.focusTitles.join('、'))}</div>`
+              : ''
+          }
+          <div style="font-size:0.81rem; color:var(--text-muted); margin-top:3px;">🔧 ${escapeHtml(log.setupSnapshot)}</div>
+          ${
+            log.note
+              ? `<div style="margin-top:7px; padding-top:7px; border-top:1px dashed var(--border-color); font-size:0.88rem;">📝 ${escapeHtml(log.note)}</div>`
+              : ''
+          }
+        </div>
+      `
+      )
+      .join('');
+  }
+
+  // ==================== 事件委派與初始化 ====================
+  function bindEvents() {
+    document.querySelectorAll('.nav-tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+    });
+
+    document.getElementById('btnToggleTheme').addEventListener('click', () => {
+      const cur = Tracker.getState().theme;
+      const next = cur === 'dark' ? 'light' : 'dark';
+      Tracker.updatePreferences({ theme: next });
+      applyTheme(next);
+      showToast(next === 'light' ? '已切換為雪地強光高對比明亮版' : '已切換為深色抗炫光省電版');
+    });
+
+    document.getElementById('transitFilterChips').addEventListener('click', (e) => {
+      const chip = e.target.closest('.btn-transit-filter');
+      if (chip) {
+        Tracker.updatePreferences({ transitFilter: chip.getAttribute('data-filter') });
+        loadAndRenderRadar(false);
+      }
+    });
+
+    document.getElementById('btnRefreshWeather').addEventListener('click', () => {
+      showToast('正在重新抓取長野圈 18 座雪場山頂／山麓最新氣象...');
+      loadAndRenderRadar(true);
+    });
+
+    document.getElementById('btnModeCarving').addEventListener('click', () => {
+      Tracker.updatePreferences({ decisionMode: 'carving' });
+      loadAndRenderRadar(false);
+    });
+    document.getElementById('btnModePowder').addEventListener('click', () => {
+      Tracker.updatePreferences({ decisionMode: 'powder' });
+      loadAndRenderRadar(false);
+    });
+
+    document.getElementById('btnLocateGps').addEventListener('click', handleGpsLocate);
+
+    document.getElementById('radarResortList').addEventListener('click', (e) => {
+      const guideBtn = e.target.closest('.btn-open-guide');
+      if (guideBtn) {
+        currentGuideResortId = guideBtn.getAttribute('data-id');
+        switchTab('tab-guide');
+        return;
+      }
+      const setBtn = e.target.closest('.btn-set-today-resort');
+      if (setBtn) {
+        setResortAsTodayGoal(setBtn.getAttribute('data-id'));
+      }
+    });
+
+    document.getElementById('selectGuideResort').addEventListener('change', (e) => {
+      currentGuideResortId = e.target.value;
+      renderGuideDetail();
+    });
+
+    document.getElementById('btnSubtabTree').addEventListener('click', () => {
+      document.getElementById('btnSubtabTree').classList.add('active');
+      document.getElementById('btnSubtabTrouble').classList.remove('active');
+      document.getElementById('subpanelTree').style.display = 'block';
+      document.getElementById('subpanelTrouble').style.display = 'none';
+    });
+    document.getElementById('btnSubtabTrouble').addEventListener('click', () => {
+      document.getElementById('btnSubtabTrouble').classList.add('active');
+      document.getElementById('btnSubtabTree').classList.remove('active');
+      document.getElementById('subpanelTrouble').style.display = 'block';
+      document.getElementById('subpanelTree').style.display = 'none';
+    });
+
+    document.getElementById('skillsStageContainer').addEventListener('click', (e) => {
+      const cycleBtn = e.target.closest('.btn-cycle-skill');
+      if (cycleBtn) {
+        const next = Tracker.cycleSkillStatus(cycleBtn.getAttribute('data-id'));
+        const msgMap = { none: '已重設為未開始', practicing: '已標記為「練習中」🔥', mastered: '恭喜！已標記為「穩定掌握」✅' };
+        showToast(msgMap[next]);
+        renderSkillsTree();
+        return;
+      }
+      const focusBtn = e.target.closest('.btn-toggle-focus-from-tree');
+      if (focusBtn) {
+        const list = Tracker.toggleFocusSkill(focusBtn.getAttribute('data-id'));
+        const added = list.includes(focusBtn.getAttribute('data-id'));
+        showToast(added ? '已加入今日專注課題！' : '已從今日專注課題移除');
+        renderSkillsTree();
+      }
+    });
+
+    document.getElementById('selectTodayResort').addEventListener('change', (e) => {
+      const r = getResortById(e.target.value);
+      Tracker.updateTodayGoal({ resortId: r.id, resortName: r.name });
+      renderWaxManager();
+      showToast(`今日滑行雪場已切換為：${r.name}`);
+    });
+
+    document.getElementById('btnToggleSkillPicker').addEventListener('click', () => {
+      document.getElementById('inlineSkillPicker').classList.toggle('open');
+    });
+
+    document.getElementById('inlineSkillPicker').addEventListener('click', (e) => {
+      const chip = e.target.closest('.btn-pick-focus');
+      if (chip) {
+        Tracker.toggleFocusSkill(chip.getAttribute('data-id'));
+        renderLogTab();
+      }
+    });
+
+    document.getElementById('todayFocusList').addEventListener('click', (e) => {
+      const rem = e.target.closest('.btn-remove-focus');
+      if (rem) {
+        Tracker.toggleFocusSkill(rem.getAttribute('data-id'));
+        renderLogTab();
+      }
+    });
+
+    document.getElementById('btnPlusOneRun').addEventListener('click', () => {
+      const count = Tracker.adjustRuns(1);
+      try {
+        if (navigator.vibrate) navigator.vibrate(35);
+      } catch (e) {}
+      updateRunsUI();
+      showToast(`打卡成功！今日累積第 ${count} 趟 🏂`);
+    });
+
+    document.getElementById('btnMinusOneRun').addEventListener('click', () => {
+      Tracker.adjustRuns(-1);
+      updateRunsUI();
+    });
+
+    document.getElementById('btnTargetMinus').addEventListener('click', () => {
+      const cur = Tracker.getState().todayGoal.targetRuns || 10;
+      Tracker.updateTodayGoal({ targetRuns: Math.max(1, cur - 1) });
+      updateRunsUI();
+    });
+
+    document.getElementById('btnTargetPlus').addEventListener('click', () => {
+      const cur = Tracker.getState().todayGoal.targetRuns || 10;
+      Tracker.updateTodayGoal({ targetRuns: Math.min(50, cur + 1) });
+      updateRunsUI();
+    });
+
+    document.getElementById('snowFeelChips').addEventListener('click', (e) => {
+      const chip = e.target.closest('.btn-snow-chip');
+      if (chip) {
+        Tracker.updateTodayGoal({ snowFeel: chip.getAttribute('data-val') });
+        renderLogTab();
+      }
+    });
+
+    document.getElementById('fatigueChips').addEventListener('click', (e) => {
+      const chip = e.target.closest('.btn-fatigue-chip');
+      if (chip) {
+        Tracker.updateTodayGoal({ fatigue: chip.getAttribute('data-val') });
+        renderLogTab();
+      }
+    });
+
+    document.getElementById('textareaTodayNote').addEventListener('input', (e) => {
+      Tracker.updateTodayGoal({ note: e.target.value });
+    });
+
+    document.getElementById('btnSaveTodayLog').addEventListener('click', () => {
+      const saved = Tracker.saveTodayToLogs();
+      renderLogTab();
+      showToast(`已儲存 ${saved.date}（${saved.resortName}）滑行日誌！`);
+    });
+
+    document.getElementById('btnToggleSetupForm').addEventListener('click', () => {
+      document.getElementById('newSetupDrawer').classList.toggle('open');
+    });
+
+    document.getElementById('btnCreateSetup').addEventListener('click', () => {
+      const name = document.getElementById('inputSetupName').value.trim();
+      const frontAngle = document.getElementById('inputFrontAngle').value.trim() || '+21°';
+      const rearAngle = document.getElementById('inputRearAngle').value.trim() || '+6°';
+      const stanceWidth = document.getElementById('inputStanceWidth').value.trim() || '52 公分';
+      const forwardLean = document.getElementById('inputForwardLean').value.trim() || '前 2 格／後 2 格';
+      const note = document.getElementById('inputSetupNote').value.trim();
+
+      if (!name) {
+        showToast('請輸入這組角度設定的名稱');
+        return;
+      }
+
+      Tracker.addOrUpdateSetup({ name, frontAngle, rearAngle, stanceWidth, forwardLean, note });
+      document.getElementById('inputSetupName').value = '';
+      document.getElementById('inputSetupNote').value = '';
+      document.getElementById('newSetupDrawer').classList.remove('open');
+      renderLogTab();
+      showToast(`已新增並套用「${name}」角度設定！`);
+    });
+
+    document.getElementById('setupListContainer').addEventListener('click', (e) => {
+      const useBtn = e.target.closest('.btn-use-setup');
+      if (useBtn) {
+        Tracker.setActiveSetup(useBtn.getAttribute('data-id'));
+        renderLogTab();
+        showToast('已切換目前使用的固定器角度設定');
+        return;
+      }
+      const delBtn = e.target.closest('.btn-del-setup');
+      if (delBtn) {
+        Tracker.deleteSetup(delBtn.getAttribute('data-id'));
+        renderLogTab();
+        showToast('已刪除該組角度設定');
+      }
+    });
+
+    document.getElementById('inputSeasonTarget').addEventListener('change', (e) => {
+      const val = Math.max(1, Math.min(100, Number(e.target.value) || 18));
+      Tracker.updatePreferences({ seasonTargetDays: val });
+      renderLogTab();
+      showToast(`長野之旅滑行目標已更新為 ${val} 天`);
+    });
+
+    document.getElementById('savedLogsContainer').addEventListener('click', (e) => {
+      const delBtn = e.target.closest('.btn-del-log');
+      if (delBtn) {
+        Tracker.deleteLog(delBtn.getAttribute('data-id'));
+        renderLogTab();
+        showToast('已刪除該筆日誌紀錄');
+      }
+    });
+
+    document.getElementById('btnExportBackup').addEventListener('click', () => {
+      Tracker.exportBackupJson();
+      showToast('已匯出你的長野滑雪進度備份檔！');
+    });
+
+    document.getElementById('btnTriggerImport').addEventListener('click', () => {
+      document.getElementById('inputImportFile').click();
+    });
+
+    document.getElementById('inputImportFile').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const restored = Tracker.importBackupJson(String(reader.result));
+          applyTheme(restored.theme || 'dark');
+          populateResortDropdowns();
+          renderLogTab();
+          loadAndRenderRadar(false);
+          showToast('✅ 備份檔案還原成功！');
+        } catch (err) {
+          showToast('⚠️ 備份檔格式無法辨識，請確認檔案是否正確');
+        }
+        e.target.value = '';
+      };
+      reader.readAsText(file);
+    });
+  }
+
+  function registerServiceWorker() {
+    try {
+      if (
+        'serviceWorker' in navigator &&
+        (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')
+      ) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+    } catch (e) {}
+  }
+
+  function init() {
+    const state = Tracker.getState();
+    // 若舊快取選到已移除的外縣市雪場，自動對齊回戶狩溫泉滑雪場
+    if (!RESORTS.some((r) => r.id === state.todayGoal.resortId)) {
+      Tracker.updateTodayGoal({ resortId: 'togari', resortName: '戶狩溫泉滑雪場' });
+    }
+    applyTheme(state.theme || 'dark');
+    populateResortDropdowns();
+    renderTroubleshooting();
+    bindEvents();
+    if (VideoLab && VideoLab.initVideoLab) {
+      VideoLab.initVideoLab(showToast);
+    }
+    registerServiceWorker();
+    loadAndRenderRadar(false);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+
+  </script>
+</body>
+</html>
