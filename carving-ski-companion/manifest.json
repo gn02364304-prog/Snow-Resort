@@ -1,0 +1,19 @@
+{
+  "name": "刻滑雪伴｜日式刻滑與選場隨身工具",
+  "short_name": "刻滑雪伴",
+  "description": "專為長野基地選雪場與單板日式刻滑練習打造的全中文隨身工具",
+  "lang": "zh-Hant",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#0b1220",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
